@@ -10,3 +10,6 @@ node_modules/
 .idea/
 .vscode/
 .editorconfig
+
+# Backup temporário das imagens originais (gerado apenas em sessions de trabalho)
+public.orig-backup/
