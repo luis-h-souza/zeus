@@ -126,8 +126,8 @@ export const site: SiteConfig = {
     "Sintra",
     "Vila Franca de Xira",
   ],
-  // PENDENTE: NIF da empresa
-  nif: undefined,
+  // NIF da empresa (dígito de controlo validado)
+  nif: "339455772",
   priceRange: "€€",
   // PENDENTE: links para perfis oficiais (Google Business Profile, Facebook, LinkedIn)
   sameAs: undefined,

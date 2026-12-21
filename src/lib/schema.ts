@@ -60,6 +60,10 @@ export function localBusinessSchema(locale: Locale = DEFAULT_LOCALE): Json {
   if (site.phone) schema.telephone = site.phone;
   if (site.email) schema.email = site.email;
   if (site.priceRange) schema.priceRange = site.priceRange;
+  if (site.nif) {
+    schema.taxID = site.nif;
+    schema.vatID = site.nif;
+  }
 
   const address = postalAddress();
   if (address) schema.address = address;

@@ -95,6 +95,11 @@ const p = t.contactPage;
                     {site.phone}
                   </p>
                 )}
+                {site.nif && (
+                  <p class="font-mono text-sm text-on-surface-variant tabular-nums">
+                    {t.site.nifLabel}: {site.nif}
+                  </p>
+                )}
               </div>
 
               {site.serviceAreas.length > 0 && (

@@ -79,6 +79,17 @@ const p = t.privacyPage;
                       {section.bodyAfterPhone}
                     </>
                   )}
+                  {section.bodyBeforeNif && (
+                    <>
+                      {section.bodyBeforeNif}
+                      {site.nif && (
+                        <span class="font-mono text-xs font-medium text-azul-marinho tabular-nums">
+                          {site.nif}
+                        </span>
+                      )}
+                      {section.bodyAfterNif}
+                    </>
+                  )}
                   {section.link && (
                     <>
                       <a

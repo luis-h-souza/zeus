@@ -8,6 +8,7 @@ export interface UiDictionary {
     readonly schedule: string;
     readonly footerCopyright: string;
     readonly developedBy: string;
+    readonly nifLabel: string;
   };
   readonly nav: {
     readonly ariaMain: string;
@@ -193,6 +194,8 @@ export interface UiDictionary {
       readonly bodyAfterEmail?: string;
       readonly bodyBeforePhone?: string;
       readonly bodyAfterPhone?: string;
+      readonly bodyBeforeNif?: string;
+      readonly bodyAfterNif?: string;
       readonly body?: string;
       readonly link?: { readonly text: string; readonly href: string };
       readonly linkText?: string;
@@ -228,6 +231,7 @@ export const ui: Record<Locale, UiDictionary> = {
       schedule: "Atendimento 24 horas",
       footerCopyright: "Todos os direitos reservados.",
       developedBy: "Desenvolvido por",
+      nifLabel: "NIF",
     },
     nav: {
       ariaMain: "Navegação principal",
@@ -549,6 +553,8 @@ export const ui: Record<Locale, UiDictionary> = {
           bodyBeforePhone:
             "Pode solicitar a atualização ou eliminação do seu histórico de atendimento a qualquer momento através do e-mail ou pelo telemóvel/WhatsApp ",
           bodyAfterPhone: ".",
+          bodyBeforeNif: " O responsável pelo tratamento de dados é a Andreson Zeus — Soluções em Tecnologia, com sede em Rua Alto do Pinheiro, N.º 3, 2830-130 Barreiro, NIF ",
+          bodyAfterNif: "."
         },
         {
           title: "5. Enquadramento legal",
@@ -589,6 +595,7 @@ export const ui: Record<Locale, UiDictionary> = {
       schedule: "24/7 Support",
       footerCopyright: "All rights reserved.",
       developedBy: "Developed by",
+      nifLabel: "VAT No.",
     },
     nav: {
       ariaMain: "Main navigation",
@@ -910,6 +917,8 @@ export const ui: Record<Locale, UiDictionary> = {
           bodyBeforePhone:
             "You may request updates or deletion of your service history at any time via email or by phone/WhatsApp at ",
           bodyAfterPhone: ".",
+          bodyBeforeNif: " The data controller is Andreson Zeus — Soluções em Tecnologia, headquartered at Rua Alto do Pinheiro, N.º 3, 2830-130 Barreiro, VAT No. ",
+          bodyAfterNif: "."
         },
         {
           title: "5. Legal framework",
@@ -950,6 +959,7 @@ export const ui: Record<Locale, UiDictionary> = {
       schedule: "Atención 24 horas",
       footerCopyright: "Todos los derechos reservados.",
       developedBy: "Desarrollado por",
+      nifLabel: "NIF",
     },
     nav: {
       ariaMain: "Navegación principal",
@@ -1272,6 +1282,8 @@ export const ui: Record<Locale, UiDictionary> = {
           bodyBeforePhone:
             "Puede solicitar la actualización o eliminación de su historial de atención en cualquier momento por correo electrónico o por teléfono/WhatsApp al ",
           bodyAfterPhone: ".",
+          bodyBeforeNif: " El responsable del tratamiento de datos es Andreson Zeus — Soluções em Tecnologia, con sede en Rua Alto do Pinheiro, N.º 3, 2830-130 Barreiro, NIF ",
+          bodyAfterNif: "."
         },
         {
           title: "5. Marco legal",
@@ -1312,6 +1324,7 @@ export const ui: Record<Locale, UiDictionary> = {
       schedule: "Intervention 24h/24",
       footerCopyright: "Tous droits réservés.",
       developedBy: "Développé par",
+      nifLabel: "NIF",
     },
     nav: {
       ariaMain: "Navigation principale",
@@ -1634,6 +1647,8 @@ export const ui: Record<Locale, UiDictionary> = {
           bodyBeforePhone:
             "Vous pouvez demander la mise à jour ou la suppression de votre historique d'échange à tout moment par e-mail ou par téléphone/WhatsApp au ",
           bodyAfterPhone: ".",
+          bodyBeforeNif: " Le responsable du traitement des données est Andreson Zeus — Soluções em Tecnologia, établie Rua Alto do Pinheiro, N.º 3, 2830-130 Barreiro, NIF ",
+          bodyAfterNif: "."
         },
         {
           title: "5. Cadre juridique",

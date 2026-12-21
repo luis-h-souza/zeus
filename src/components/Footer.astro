@@ -70,6 +70,18 @@ const navLinks = [
       <span class="text-xs text-white/65">
         {t.site.developedBy} <strong class="font-medium text-white/90">LH Desenvolvimento</strong>
       </span>
+      {
+        site.nif && (
+          <>
+            <span class="hidden text-white/35 sm:inline" aria-hidden="true">
+              ·
+            </span>
+            <span class="font-mono text-xs text-white/65 tabular-nums">
+              {t.site.nifLabel}: {site.nif}
+            </span>
+          </>
+        )
+      }
     </div>
     <a
       href="#conteudo"
