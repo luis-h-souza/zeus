@@ -1,0 +1,84 @@
+---
+import { getServicesData } from "../data/services";
+import { DEFAULT_LOCALE, localePath, type Locale } from "../i18n/config";
+import { ui } from "../i18n/ui";
+
+interface Props {
+  locale?: Locale;
+}
+
+const { locale = DEFAULT_LOCALE } = Astro.props;
+const t = ui[locale].servicesSection;
+const services = getServicesData(locale);
+---
+
+<section id="servicos" class="py-20 lg:py-28">
+  <div class="mx-auto w-full max-w-[1200px] px-[18px] sm:px-6">
+    <div class="mx-auto mb-12 max-w-[690px] text-center">
+      <p class="mb-3 text-xs font-bold tracking-[0.15em] text-azul-eletrico uppercase">
+        {t.eyebrow}
+      </p>
+      <h2 class="mb-4 font-display text-[clamp(1.85rem,3.8vw,2.9rem)] leading-[1.15] font-bold tracking-[-0.03em] text-azul-marinho text-balance">
+        {t.heading}
+      </h2>
+      <p class="mx-auto max-w-[610px] text-[15px] leading-[1.65] text-on-surface-variant sm:text-base text-pretty">
+        {t.intro}
+      </p>
+    </div>
+
+    <div class="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:gap-6">
+      {
+        services.map((service) => (
+          <a
+            href={localePath(`/servicos/${service.slug}`, locale)}
+            class="group relative flex min-h-[340px] flex-col overflow-hidden rounded-lg bg-azul-marinho focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-azul-eletrico sm:min-h-[360px] lg:min-h-[390px]"
+          >
+            <img
+              src={service.image}
+              alt={service.imageAlt}
+              loading="lazy"
+              class={`absolute inset-0 h-full w-full object-cover transition-transform duration-500 group-hover:scale-105 ${service.objectPosition ?? "object-center"}`}
+            />
+            <div
+              class="absolute inset-0"
+              style="background: linear-gradient(0deg, rgb(9 36 81 / 93%) 0%, rgb(9 36 81 / 46%) 60%, rgb(9 36 81 / 14%) 100%);"
+              aria-hidden="true"
+            ></div>
+
+            <span class="relative z-10 self-end p-5 font-mono text-[13px] font-medium tracking-[0.12em] text-white/95">
+              {service.number}
+            </span>
+
+            <div class="relative z-10 mt-auto p-6 text-white">
+              <p class="mb-1 text-xs font-semibold tracking-wider text-amarelo uppercase">
+                {service.segmentLabel}
+              </p>
+              <h3 class="mb-2 font-display text-2xl font-bold tracking-tight text-white">
+                {service.name}
+              </h3>
+              <p class="mb-4 max-w-[46ch] text-[15px] leading-[1.55] text-white/90 text-pretty">
+                {service.summary}
+              </p>
+              <span class="inline-flex items-center gap-2 text-sm font-bold text-white">
+                <span>{t.cardCta}</span>
+                <span class="transition-transform duration-150 group-hover:translate-x-1" aria-hidden="true">
+                  &rarr;
+                </span>
+              </span>
+            </div>
+          </a>
+        ))
+      }
+    </div>
+
+    <div class="mt-10 flex justify-center">
+      <a
+        href={localePath("/servicos", locale)}
+        class="inline-flex min-h-12 items-center justify-center gap-2.5 rounded-full border border-azul-eletrico px-7 py-3 text-sm font-semibold text-azul-eletrico transition-colors duration-150 hover:bg-azul-eletrico hover:text-white focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-azul-eletrico"
+      >
+        <span>{t.viewAllCta}</span>
+        <span aria-hidden="true">&rarr;</span>
+      </a>
+    </div>
+  </div>
+</section>

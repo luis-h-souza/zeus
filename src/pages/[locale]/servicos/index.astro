@@ -1,0 +1,14 @@
+---
+import ServicesIndexView from "../../../views/ServicesIndexView.astro";
+import { SECONDARY_LOCALES, type Locale } from "../../../i18n/config";
+
+export function getStaticPaths() {
+  return SECONDARY_LOCALES.map((locale) => ({
+    params: { locale },
+  }));
+}
+
+const { locale } = Astro.params as { locale: Exclude<Locale, "pt"> };
+---
+
+<ServicesIndexView locale={locale} />

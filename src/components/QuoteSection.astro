@@ -1,0 +1,420 @@
+---
+import { site, getWhatsAppHref } from "../config/site";
+import { getServicesData } from "../data/services";
+import { DEFAULT_LOCALE, localePath, type Locale } from "../i18n/config";
+import { ui } from "../i18n/ui";
+
+interface Props {
+  locale?: Locale;
+  variant?: "light" | "dark";
+  heading?: string;
+  intro?: string;
+  preselectedService?: string;
+  showServiceShortcuts?: boolean;
+}
+
+const {
+  locale = DEFAULT_LOCALE,
+  variant = "dark",
+  heading,
+  intro,
+  preselectedService = "",
+  showServiceShortcuts = false,
+} = Astro.props;
+
+const t = ui[locale].quoteSection;
+const resolvedHeading = heading ?? t.defaultHeading;
+const resolvedIntro = intro ?? t.defaultIntro;
+const isDark = variant === "dark";
+const whatsappGeneral = getWhatsAppHref(ui[locale].whatsappFloat.defaultMessage);
+const telHref = site.phone ? `tel:${site.phone.replace(/\s+/g, "")}` : undefined;
+
+const localizedServices = getServicesData(locale);
+const serviceOptions = localizedServices.map((s) => ({
+  value: s.quoteOption,
+  label: s.name,
+}));
+
+const shortcuts = t.shortcuts.map((item) => ({
+  label: item.label,
+  href: getWhatsAppHref(item.waMessage),
+}));
+---
+
+<section
+  id="orcamento"
+  class={`py-16 lg:py-24 ${isDark ? "bg-azul-marinho text-white" : "bg-surface text-on-surface"}`}
+>
+  <div class="mx-auto grid w-full max-w-[1200px] grid-cols-1 items-start gap-10 px-[18px] sm:px-6 lg:grid-cols-[0.85fr_1.15fr] lg:gap-16">
+    <div class="flex flex-col gap-6">
+      <div>
+        <p
+          class={`mb-3 text-xs font-bold tracking-[0.15em] uppercase ${
+            isDark ? "text-amarelo" : "text-azul-eletrico"
+          }`}
+        >
+          {t.eyebrow}
+        </p>
+        <h2
+          class={`mb-3 font-display text-[clamp(1.75rem,3.4vw,2.5rem)] leading-[1.15] font-bold tracking-[-0.025em] text-balance ${
+            isDark ? "text-white" : "text-azul-marinho"
+          }`}
+        >
+          {resolvedHeading}
+        </h2>
+        <p
+          class={`text-[15px] leading-[1.65] sm:text-base text-pretty ${
+            isDark ? "text-primary-container" : "text-on-surface-variant"
+          }`}
+        >
+          {resolvedIntro}
+        </p>
+      </div>
+
+      <div
+        class={`rounded-xl border p-6 ${
+          isDark
+            ? "border-white/20 bg-white/10 text-white"
+            : "border-outline-variant bg-surface-card text-on-surface shadow-xs"
+        }`}
+      >
+        <h3
+          class={`mb-2 font-display text-lg font-bold ${
+            isDark ? "text-white" : "text-azul-marinho"
+          }`}
+        >
+          {t.channelsHeading}
+        </h3>
+
+        <dl class="divide-y divide-current/15">
+          {
+            site.phone && (
+              <div class="grid grid-cols-1 gap-1 py-3.5 sm:grid-cols-[150px_1fr] sm:gap-4">
+                <dt
+                  class={`text-xs font-bold tracking-wider uppercase ${
+                    isDark ? "text-amarelo" : "text-on-surface-variant"
+                  }`}
+                >
+                  {t.phoneLabel}
+                </dt>
+                <dd>
+                  <a
+                    href={whatsappGeneral ?? telHref}
+                    target={whatsappGeneral ? "_blank" : undefined}
+                    rel={whatsappGeneral ? "noopener noreferrer" : undefined}
+                    class={`font-mono text-base font-medium tabular-nums hover:underline ${
+                      isDark ? "text-white" : "text-azul-marinho"
+                    }`}
+                  >
+                    {site.phone}
+                  </a>
+                  {ui[locale].site.schedule && (
+                    <span
+                      class={`mt-0.5 block text-xs ${
+                        isDark ? "text-white/75" : "text-on-surface-variant"
+                      }`}
+                    >
+                      {ui[locale].site.schedule}
+                    </span>
+                  )}
+                </dd>
+              </div>
+            )
+          }
+
+          {
+            site.email && (
+              <div class="grid grid-cols-1 gap-1 py-3.5 sm:grid-cols-[150px_1fr] sm:gap-4">
+                <dt
+                  class={`text-xs font-bold tracking-wider uppercase ${
+                    isDark ? "text-amarelo" : "text-on-surface-variant"
+                  }`}
+                >
+                  {t.emailLabel}
+                </dt>
+                <dd>
+                  <a
+                    href={`mailto:${site.email}`}
+                    class={`break-all text-sm font-medium hover:underline ${
+                      isDark ? "text-white" : "text-azul-marinho"
+                    }`}
+                  >
+                    {site.email}
+                  </a>
+                </dd>
+              </div>
+            )
+          }
+
+          <div class="grid grid-cols-1 gap-1 py-3.5 sm:grid-cols-[150px_1fr] sm:gap-4">
+            <dt
+              class={`text-xs font-bold tracking-wider uppercase ${
+                isDark ? "text-amarelo" : "text-on-surface-variant"
+              }`}
+            >
+              {t.segmentsLabel}
+            </dt>
+            <dd class={`text-sm ${isDark ? "text-white/90" : "text-on-surface"}`}>
+              {t.segmentsValue}
+            </dd>
+          </div>
+        </dl>
+
+        {
+          whatsappGeneral && (
+            <div class="mt-5">
+              <a
+                href={whatsappGeneral}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-full bg-whatsapp px-6 py-3 text-sm font-semibold text-white shadow-xs transition-transform duration-150 hover:-translate-y-0.5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amarelo sm:w-auto"
+              >
+                <span>{t.directWhatsappCta}</span>
+                <span aria-hidden="true">&rarr;</span>
+              </a>
+            </div>
+          )
+        }
+      </div>
+
+      {
+        showServiceShortcuts && (
+          <div class="rounded-xl bg-azul-marinho p-6 text-white">
+            <h3 class="mb-3 font-display text-base font-bold text-white">
+              {t.shortcutsHeading}
+            </h3>
+            <div class="divide-y divide-white/15">
+              {shortcuts.map(
+                (shortcut) =>
+                  shortcut.href && (
+                    <a
+                      href={shortcut.href}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      class="flex min-h-11 items-center justify-between py-2 text-sm text-primary-container transition-colors hover:text-amarelo"
+                    >
+                      <span>{shortcut.label}</span>
+                      <span aria-hidden="true">&rarr;</span>
+                    </a>
+                  )
+              )}
+            </div>
+          </div>
+        )
+      }
+    </div>
+
+    <div class="rounded-xl border border-outline-variant bg-surface-card p-6 text-on-surface shadow-sm sm:p-8">
+      <h3 class="mb-1.5 font-display text-xl font-bold text-azul-marinho">
+        {t.formHeading}
+      </h3>
+      <p class="mb-6 text-sm text-on-surface-variant">{t.formNote}</p>
+
+      <form
+        id="quote-form"
+        data-whatsapp-digits={site.whatsapp ? site.whatsapp.replace(/\D/g, "") : ""}
+        data-wa-greeting={t.waGreeting}
+        data-wa-name={t.waFieldName}
+        data-wa-phone={t.waFieldPhone}
+        data-wa-service={t.waFieldService}
+        data-wa-property={t.waFieldProperty}
+        data-wa-details={t.waFieldDetails}
+        novalidate
+        class="flex flex-col gap-4"
+      >
+        <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
+          <label class="flex flex-col gap-1.5">
+            <span class="text-xs font-semibold text-on-surface">{t.nameLabel}</span>
+            <input
+              id="quote-name"
+              name="name"
+              type="text"
+              required
+              placeholder={t.namePlaceholder}
+              class="min-h-12 rounded-lg border border-outline-variant bg-white px-4 py-2.5 text-[15px] text-on-surface placeholder:text-on-surface-variant/70 focus:border-azul-eletrico focus:ring-2 focus:ring-secondary-container focus:outline-none"
+            />
+          </label>
+
+          <label class="flex flex-col gap-1.5">
+            <span class="text-xs font-semibold text-on-surface">{t.phoneFieldLabel}</span>
+            <input
+              id="quote-phone"
+              name="phone"
+              type="tel"
+              inputmode="tel"
+              required
+              placeholder={site.phone ?? "+351 915 567 089"}
+              class="min-h-12 rounded-lg border border-outline-variant bg-white px-4 py-2.5 text-[15px] text-on-surface placeholder:text-on-surface-variant/70 focus:border-azul-eletrico focus:ring-2 focus:ring-secondary-container focus:outline-none"
+            />
+          </label>
+        </div>
+
+        <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
+          <label class="flex flex-col gap-1.5">
+            <span class="text-xs font-semibold text-on-surface">{t.serviceLabel}</span>
+            <select
+              id="quote-service"
+              name="service"
+              required
+              class="min-h-12 rounded-lg border border-outline-variant bg-white px-4 py-2.5 text-[15px] text-on-surface focus:border-azul-eletrico focus:ring-2 focus:ring-secondary-container focus:outline-none"
+            >
+              <option value="" disabled selected={!preselectedService}>
+                {t.servicePlaceholder}
+              </option>
+              {
+                serviceOptions.map((option) => (
+                  <option value={option.value} selected={preselectedService === option.value}>
+                    {option.label}
+                  </option>
+                ))
+              }
+            </select>
+          </label>
+
+          <label class="flex flex-col gap-1.5">
+            <span class="text-xs font-semibold text-on-surface">{t.propertyLabel}</span>
+            <select
+              id="quote-property"
+              name="property"
+              required
+              class="min-h-12 rounded-lg border border-outline-variant bg-white px-4 py-2.5 text-[15px] text-on-surface focus:border-azul-eletrico focus:ring-2 focus:ring-secondary-container focus:outline-none"
+            >
+              {
+                t.propertyOptions.map((opt) => (
+                  <option value={opt.value}>{opt.label}</option>
+                ))
+              }
+            </select>
+          </label>
+        </div>
+
+        <label class="flex flex-col gap-1.5">
+          <span class="text-xs font-semibold text-on-surface">{t.detailsLabel}</span>
+          <textarea
+            id="quote-details"
+            name="details"
+            rows="4"
+            required
+            placeholder={t.detailsPlaceholder}
+            class="rounded-lg border border-outline-variant bg-white px-4 py-3 text-[15px] text-on-surface placeholder:text-on-surface-variant/70 focus:border-azul-eletrico focus:ring-2 focus:ring-secondary-container focus:outline-none"
+          ></textarea>
+        </label>
+
+        <label class="flex cursor-pointer items-start gap-2.5">
+          <input
+            id="quote-consent"
+            type="checkbox"
+            required
+            class="mt-0.5 h-5 w-5 shrink-0 rounded border-outline-variant text-azul-eletrico focus:ring-azul-eletrico"
+          />
+          <span class="text-[13px] leading-[1.5] text-on-surface-variant">
+            {t.consentPrefix}{" "}
+            <a
+              href={localePath("/privacidade", locale)}
+              class="font-semibold text-azul-eletrico underline underline-offset-2"
+            >
+              {t.consentLink}
+            </a>
+            .
+          </span>
+        </label>
+
+        <p
+          id="quote-error"
+          role="alert"
+          class="hidden rounded-lg bg-[#FEE2E2] px-4 py-2.5 text-[13px] font-medium text-[#991B1B]"
+        >
+          {t.errorMessage}
+        </p>
+
+        <div
+          id="quote-preview"
+          class="hidden flex-col gap-1 rounded-lg bg-secondary-container px-4 py-3 text-on-secondary-container"
+        >
+          <span class="text-xs font-bold tracking-wider uppercase">{t.previewLabel}</span>
+          <pre id="quote-preview-text" class="font-sans text-[13px] whitespace-pre-wrap"></pre>
+        </div>
+
+        <button
+          type="submit"
+          class="inline-flex min-h-12 w-full cursor-pointer items-center justify-center gap-2 rounded-full bg-amarelo px-6 py-3 text-[15px] font-semibold text-azul-marinho shadow-xs transition-transform duration-150 hover:-translate-y-0.5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-azul-eletrico"
+        >
+          <span>{t.submitButton}</span>
+          <span aria-hidden="true">&rarr;</span>
+        </button>
+      </form>
+    </div>
+  </div>
+</section>
+
+<script>
+  const form = document.getElementById("quote-form") as HTMLFormElement | null;
+  const serviceSelect = document.getElementById("quote-service") as HTMLSelectElement | null;
+
+  if (serviceSelect) {
+    const params = new URLSearchParams(window.location.search);
+    const paramService = params.get("servico");
+    if (paramService) {
+      const match = Array.from(serviceSelect.options).find(
+        (opt) => opt.value === paramService
+      );
+      if (match) {
+        serviceSelect.value = paramService;
+      }
+    }
+  }
+
+  if (form) {
+    const errorEl = document.getElementById("quote-error");
+    const previewEl = document.getElementById("quote-preview");
+    const previewTextEl = document.getElementById("quote-preview-text");
+    const waDigits = form.getAttribute("data-whatsapp-digits") ?? "";
+    const waGreeting = form.getAttribute("data-wa-greeting") ?? "";
+    const labelName = form.getAttribute("data-wa-name") ?? "Nome";
+    const labelPhone = form.getAttribute("data-wa-phone") ?? "Telemóvel";
+    const labelService = form.getAttribute("data-wa-service") ?? "Serviço";
+    const labelProperty = form.getAttribute("data-wa-property") ?? "Imóvel";
+    const labelDetails = form.getAttribute("data-wa-details") ?? "Necessidade";
+
+    form.addEventListener("submit", (event) => {
+      event.preventDefault();
+      const name = (document.getElementById("quote-name") as HTMLInputElement | null)?.value.trim() ?? "";
+      const phone = (document.getElementById("quote-phone") as HTMLInputElement | null)?.value.trim() ?? "";
+      const selectedServiceOpt = serviceSelect?.selectedOptions?.[0];
+      const serviceValue = serviceSelect?.value ?? "";
+      const serviceText = selectedServiceOpt?.textContent?.trim() || serviceValue;
+      const property = (document.getElementById("quote-property") as HTMLSelectElement | null)?.value ?? "";
+      const details = (document.getElementById("quote-details") as HTMLTextAreaElement | null)?.value.trim() ?? "";
+      const consent = (document.getElementById("quote-consent") as HTMLInputElement | null)?.checked ?? false;
+
+      if (!name || !phone || !serviceValue || !details || !consent) {
+        errorEl?.classList.remove("hidden");
+        previewEl?.classList.add("hidden");
+        previewEl?.classList.remove("flex");
+        return;
+      }
+
+      errorEl?.classList.add("hidden");
+
+      const message = [
+        waGreeting,
+        `${labelName}: ${name}`,
+        `${labelPhone}: ${phone}`,
+        `${labelService}: ${serviceText}`,
+        `${labelProperty}: ${property}`,
+        `${labelDetails}: ${details}`,
+      ].join("\n");
+
+      if (previewTextEl) {
+        previewTextEl.textContent = message;
+      }
+      previewEl?.classList.remove("hidden");
+      previewEl?.classList.add("flex");
+
+      if (waDigits) {
+        const waUrl = `https://wa.me/${waDigits}?text=${encodeURIComponent(message)}`;
+        window.open(waUrl, "_blank", "noopener,noreferrer");
+      }
+    });
+  }
+</script>

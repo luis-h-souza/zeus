@@ -1,0 +1,76 @@
+---
+import { getWhatsAppHref } from "../config/site";
+import { DEFAULT_LOCALE, localePath, type Locale } from "../i18n/config";
+import { ui } from "../i18n/ui";
+
+interface Props {
+  locale?: Locale;
+}
+
+const { locale = DEFAULT_LOCALE } = Astro.props;
+const t = ui[locale].aboutFeature;
+const whatsappHref =
+  getWhatsAppHref(ui[locale].whatsappFloat.defaultMessage) ??
+  localePath("/contacto#orcamento", locale);
+---
+
+<section id="diferenciais" class="grid grid-cols-1 bg-surface-low lg:min-h-[570px] lg:grid-cols-2">
+  <div class="min-h-[320px] max-h-[380px] overflow-hidden lg:min-h-[540px] lg:max-h-none">
+    <img
+      src="/eletrica.jpg"
+      alt={t.imageAlt}
+      loading="lazy"
+      class="h-full w-full object-cover"
+    />
+  </div>
+
+  <div class="flex flex-col items-start justify-center px-[18px] py-12 sm:px-10 sm:py-16 lg:max-w-[660px] lg:px-16 lg:py-20">
+    <p class="mb-3 text-xs font-bold tracking-[0.15em] text-azul-eletrico uppercase">
+      {t.eyebrow}
+    </p>
+    <h2 class="mb-4 max-w-[540px] font-display text-[clamp(1.85rem,3.6vw,2.85rem)] leading-[1.15] font-bold tracking-[-0.03em] text-azul-marinho text-balance">
+      {t.heading}
+    </h2>
+    <p class="mb-6 text-[15px] leading-[1.65] text-on-surface-variant sm:text-base text-pretty">
+      {t.intro}
+    </p>
+
+    <div class="mb-7 grid w-full grid-cols-1 gap-x-6 gap-y-4 border-y border-outline-variant py-5 sm:grid-cols-2">
+      {
+        t.pillars.map((pillar, index) => (
+          <div>
+            <p class="font-display text-[15px] font-bold text-azul-marinho">
+              <span class="mr-1.5 font-mono text-xs text-azul-eletrico">
+                {String(index + 1).padStart(2, "0")}
+              </span>
+              {pillar.title}
+            </p>
+            <p class="mt-1 text-[13px] leading-[1.5] text-on-surface-variant">
+              {pillar.description}
+            </p>
+          </div>
+        ))
+      }
+    </div>
+
+    <div class="flex flex-wrap items-center gap-6">
+      <a
+        href={localePath("/sobre", locale)}
+        class="group inline-flex min-h-10 items-center gap-2 text-[15px] font-bold text-azul-eletrico focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-azul-eletrico"
+      >
+        <span>{t.proposalCta}</span>
+        <span class="transition-transform duration-150 group-hover:translate-x-1" aria-hidden="true">
+          &rarr;
+        </span>
+      </a>
+      <a
+        href={whatsappHref}
+        target={whatsappHref.startsWith("http") ? "_blank" : undefined}
+        rel={whatsappHref.startsWith("http") ? "noopener noreferrer" : undefined}
+        class="inline-flex min-h-10 items-center gap-2 text-sm font-semibold text-on-surface-variant underline-offset-4 hover:text-azul-eletrico hover:underline"
+      >
+        <span>{t.whatsappCta}</span>
+      </a>
+    </div>
+  </div>
+</section>

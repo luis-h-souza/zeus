@@ -1,0 +1,81 @@
+---
+import BrandMark from "./BrandMark.astro";
+import { site } from "../config/site";
+import { getServicesData } from "../data/services";
+import { DEFAULT_LOCALE, localePath, type Locale } from "../i18n/config";
+import { ui } from "../i18n/ui";
+
+interface Props {
+  locale?: Locale;
+}
+
+const { locale = DEFAULT_LOCALE } = Astro.props;
+const t = ui[locale];
+const services = getServicesData(locale);
+const currentYear = new Date().getFullYear();
+
+const navLinks = [
+  { href: localePath("/servicos", locale), label: t.nav.services },
+  ...services.map((service) => ({
+    href: localePath(`/servicos/${service.slug}`, locale),
+    label: service.shortTitle,
+  })),
+  { href: localePath("/sobre", locale), label: t.nav.about },
+  { href: localePath("/portfolio", locale), label: t.nav.portfolio },
+  { href: localePath("/contacto", locale), label: t.nav.contact },
+  { href: localePath("/privacidade", locale), label: t.nav.privacy },
+];
+---
+
+<footer class="border-t border-white/15 bg-[#061838] pt-12 text-white/85">
+  <div class="mx-auto grid w-full max-w-[1200px] grid-cols-1 items-center gap-4 px-[18px] pb-8 sm:grid-cols-2 sm:gap-x-8 sm:gap-y-4 sm:px-6">
+    <a
+      href={localePath("/", locale)}
+      aria-label={`${site.shortName} — ${t.nav.backHomeAria}`}
+      class="justify-self-start rounded focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-amarelo"
+    >
+      <BrandMark tone="light" locale={locale} />
+    </a>
+
+    <div class="flex flex-col gap-1 text-sm text-white/75 sm:text-right">
+      <p>{t.site.slogan}</p>
+      <p class="font-mono text-xs text-amarelo/90 tabular-nums">
+        {[site.phone, site.email, t.site.schedule].filter(Boolean).join(" · ")}
+      </p>
+    </div>
+
+    <nav
+      aria-label={t.nav.ariaFooter}
+      class="flex flex-wrap gap-x-6 gap-y-2 border-t border-white/15 pt-5 sm:col-span-2"
+    >
+      {
+        navLinks.map((link) => (
+          <a
+            href={link.href}
+            class="text-[13px] text-white/85 underline-offset-4 hover:text-white hover:underline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-amarelo"
+          >
+            {link.label}
+          </a>
+        ))
+      }
+    </nav>
+  </div>
+
+  <div class="mx-auto flex w-full max-w-[1200px] flex-col justify-between gap-2 border-t border-white/15 px-[18px] py-5 text-xs text-white/70 sm:flex-row sm:items-center sm:px-6">
+    <div class="flex flex-wrap items-center gap-x-3 gap-y-1">
+      <small class="text-xs">
+        &copy; {currentYear} {site.shortName} — {t.site.tagline}. {t.site.footerCopyright}
+      </small>
+      <span class="hidden text-white/35 sm:inline" aria-hidden="true">·</span>
+      <span class="text-xs text-white/65">
+        {t.site.developedBy} <strong class="font-medium text-white/90">LH Desenvolvimento</strong>
+      </span>
+    </div>
+    <a
+      href="#conteudo"
+      class="text-xs text-white/85 underline-offset-4 hover:text-white hover:underline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-amarelo"
+    >
+      {t.nav.backToTop} &uarr;
+    </a>
+  </div>
+</footer>

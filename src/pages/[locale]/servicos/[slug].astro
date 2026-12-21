@@ -1,0 +1,23 @@
+---
+import ServiceDetailView from "../../../views/ServiceDetailView.astro";
+import { getServicesData, type ServiceDetail } from "../../../data/services";
+import { SECONDARY_LOCALES, type Locale } from "../../../i18n/config";
+
+export function getStaticPaths() {
+  return SECONDARY_LOCALES.flatMap((locale) =>
+    getServicesData(locale).map((service) => ({
+      params: { locale, slug: service.slug },
+      props: { service, locale },
+    }))
+  );
+}
+
+interface Props {
+  service: ServiceDetail;
+  locale: Exclude<Locale, "pt">;
+}
+
+const { service, locale } = Astro.props;
+---
+
+<ServiceDetailView service={service} locale={locale} />

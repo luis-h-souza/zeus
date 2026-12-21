@@ -1,0 +1,78 @@
+---
+import SiteHeader from "./SiteHeader.astro";
+import { site } from "../config/site";
+import { DEFAULT_LOCALE, localePath, type Locale } from "../i18n/config";
+import { ui } from "../i18n/ui";
+
+interface Props {
+  locale?: Locale;
+}
+
+const { locale = DEFAULT_LOCALE } = Astro.props;
+const t = ui[locale];
+---
+
+<header class="relative isolate flex min-h-[700px] flex-col overflow-hidden bg-azul-marinho text-white sm:min-h-[760px] lg:min-h-[min(820px,100svh)]">
+  <video
+    class="hero-bg-video absolute inset-0 -z-20 h-full w-full object-cover"
+    autoplay
+    muted
+    loop
+    playsinline
+    preload="metadata"
+    aria-hidden="true"
+  >
+    <source src="/video.mp4" type="video/mp4" />
+  </video>
+
+  <div
+    class="absolute inset-0 -z-10"
+    style="background: linear-gradient(90deg, rgb(9 36 81 / 90%) 0%, rgb(9 36 81 / 68%) 55%, rgb(9 36 81 / 38%) 100%), linear-gradient(0deg, rgb(9 36 81 / 72%) 0%, transparent 45%);"
+    aria-hidden="true"
+  ></div>
+
+  <SiteHeader currentPath="/" locale={locale} />
+
+  <div
+    id="inicio"
+    class="relative z-10 mx-auto flex w-full max-w-[1200px] flex-1 flex-col items-start justify-center px-[18px] py-16 sm:px-6 sm:py-20"
+  >
+    <p class="mb-4 text-xs font-bold tracking-[0.15em] text-amarelo uppercase">
+      {t.site.schedule ? `${t.site.schedule} · ` : ""}{t.hero.eyebrowSuffix}
+    </p>
+    <h1 class="mb-5 max-w-[780px] font-display text-[clamp(2.25rem,5.2vw,4rem)] leading-[1.06] font-extrabold tracking-[-0.03em] text-white text-balance">
+      {t.site.slogan}
+    </h1>
+    <p class="max-w-[600px] text-[clamp(1rem,1.5vw,1.15rem)] leading-[1.7] text-white/90 text-pretty">
+      {t.hero.intro}
+    </p>
+    <div class="mt-8 flex flex-wrap items-center gap-6">
+      <a
+        href={localePath("/contacto#orcamento", locale)}
+        class="inline-flex min-h-12 items-center justify-center gap-2 rounded-full bg-amarelo px-6 py-3 text-[15px] font-semibold text-azul-marinho shadow-sm transition-transform duration-150 hover:-translate-y-0.5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+      >
+        <span>{t.hero.primaryCta}</span>
+        <span aria-hidden="true">&rarr;</span>
+      </a>
+      <a
+        href="#servicos"
+        class="inline-flex min-h-12 items-center gap-2 text-[15px] font-semibold text-white transition-colors hover:text-amarelo focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-amarelo"
+      >
+        <span>{t.hero.secondaryCta}</span>
+        <span aria-hidden="true">&darr;</span>
+      </a>
+    </div>
+  </div>
+
+  <div class="relative z-10 mx-auto flex w-full max-w-[1200px] flex-col justify-between gap-2 border-t border-white/25 px-[18px] py-5 text-[13px] text-white/85 sm:flex-row sm:items-center sm:gap-4 sm:px-6">
+    <span>{t.hero.bottomLeft}</span>
+    {
+      site.phone && (
+        <span class="font-mono text-xs tracking-wide text-amarelo tabular-nums">
+          {site.phone}
+          {t.site.schedule ? ` · ${t.site.schedule}` : ""}
+        </span>
+      )
+    }
+  </div>
+</header>

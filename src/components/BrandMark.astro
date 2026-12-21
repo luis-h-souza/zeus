@@ -1,0 +1,45 @@
+---
+import { site } from "../config/site";
+import { DEFAULT_LOCALE, type Locale } from "../i18n/config";
+import { ui } from "../i18n/ui";
+
+interface Props {
+  tone?: "light" | "dark";
+  locale?: Locale;
+}
+
+const { tone = "light", locale = DEFAULT_LOCALE } = Astro.props;
+const titleColor = tone === "light" ? "text-white" : "text-azul-marinho";
+const subtitleColor = tone === "light" ? "text-white/75" : "text-on-surface-variant";
+const tagline = ui[locale].site.tagline;
+---
+
+<span class="inline-flex items-center gap-3">
+  <svg
+    width="38"
+    height="38"
+    viewBox="0 0 36 36"
+    fill="none"
+    aria-hidden="true"
+    class="shrink-0 rounded-lg ring-1 ring-white/20"
+  >
+    <rect width="36" height="36" rx="8" fill="#092451"></rect>
+    <path
+      d="M7 18L18 9L29 18"
+      stroke="#FFFFFF"
+      stroke-width="2.5"
+      stroke-linecap="round"
+      stroke-linejoin="round"
+    ></path>
+    <circle cx="24" cy="11" r="3" fill="#FFC928"></circle>
+    <path d="M19 15L14.5 21.5H18.5L17 27L21.5 20.5H17.5L19 15Z" fill="#FFC928"></path>
+  </svg>
+  <span class="flex flex-col leading-tight">
+    <span class={`font-display text-[17px] font-bold tracking-tight ${titleColor}`}>
+      {site.shortName}
+    </span>
+    <span class={`text-xs font-medium ${subtitleColor}`}>
+      {tagline}
+    </span>
+  </span>
+</span>

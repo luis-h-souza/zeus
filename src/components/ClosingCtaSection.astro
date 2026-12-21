@@ -1,0 +1,74 @@
+---
+import { site, getWhatsAppHref } from "../config/site";
+import { DEFAULT_LOCALE, localePath, type Locale } from "../i18n/config";
+import { ui } from "../i18n/ui";
+
+interface Props {
+  locale?: Locale;
+}
+
+const { locale = DEFAULT_LOCALE } = Astro.props;
+const t = ui[locale];
+const whatsappHref = getWhatsAppHref(t.whatsappFloat.defaultMessage);
+const telHref = site.phone ? `tel:${site.phone.replace(/\s+/g, "")}` : undefined;
+---
+
+<section id="orcamento" class="bg-azul-marinho px-[18px] py-20 text-center text-white sm:px-6 lg:py-24">
+  <div class="mx-auto flex max-w-[740px] flex-col items-center">
+    <p class="mb-3 text-xs font-bold tracking-[0.15em] text-amarelo uppercase">
+      {t.site.schedule ? `${t.closingCta.eyebrowPrefix} · ${t.site.schedule}` : t.closingCta.eyebrowPrefix}
+    </p>
+    <h2 class="mb-4 font-display text-[clamp(1.85rem,4vw,3rem)] leading-[1.12] font-bold tracking-[-0.025em] text-white text-balance">
+      {t.closingCta.heading}
+    </h2>
+    <p class="mb-8 max-w-[560px] text-base leading-[1.65] text-primary-container text-pretty">
+      {t.closingCta.intro}
+    </p>
+
+    <div class="flex flex-wrap items-center justify-center gap-4">
+      {
+        whatsappHref && (
+          <a
+            href={whatsappHref}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-flex min-h-12 items-center justify-center gap-2 rounded-full bg-amarelo px-7 py-3 text-[15px] font-semibold text-azul-marinho shadow-sm transition-transform duration-150 hover:-translate-y-0.5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+          >
+            <span>{t.closingCta.whatsappCta}</span>
+            <span aria-hidden="true">&rarr;</span>
+          </a>
+        )
+      }
+      <a
+        href={localePath("/contacto#orcamento", locale)}
+        class="inline-flex min-h-12 items-center justify-center gap-2 rounded-full border border-white/30 bg-white/10 px-6 py-3 text-sm font-semibold text-white transition-colors hover:bg-white/20 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amarelo"
+      >
+        <span>{t.closingCta.formCta}</span>
+      </a>
+      {
+        telHref && site.phone && (
+          <a
+            href={telHref}
+            class="inline-flex min-h-12 items-center justify-center gap-2 rounded-full border border-white/30 bg-white/10 px-6 py-3 font-mono text-sm font-medium text-white tabular-nums transition-colors hover:bg-white/20 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amarelo"
+          >
+            <span>{t.closingCta.callPrefix}: {site.phone}</span>
+          </a>
+        )
+      }
+    </div>
+
+    {
+      site.email && (
+        <p class="mt-6 text-sm text-white/75">
+          {t.closingCta.emailPrefix}{" "}
+          <a
+            href={`mailto:${site.email}`}
+            class="font-medium text-white underline underline-offset-4 hover:text-amarelo"
+          >
+            {site.email}
+          </a>
+        </p>
+      )
+    }
+  </div>
+</section>

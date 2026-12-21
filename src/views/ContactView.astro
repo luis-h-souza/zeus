@@ -1,0 +1,61 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import PageHero from "../components/PageHero.astro";
+import QuoteSection from "../components/QuoteSection.astro";
+import Footer from "../components/Footer.astro";
+import { site } from "../config/site";
+import { DEFAULT_LOCALE, localePath, type Locale } from "../i18n/config";
+import { ui } from "../i18n/ui";
+
+interface Props {
+  locale?: Locale;
+}
+
+const { locale = DEFAULT_LOCALE } = Astro.props;
+const t = ui[locale];
+const p = t.contactPage;
+---
+
+<BaseLayout
+  locale={locale}
+  title={`${p.title} | ${site.shortName} — ${t.site.tagline}`}
+  description={p.description}
+>
+  <PageHero
+    locale={locale}
+    eyebrow={p.heroEyebrow}
+    title={p.heroTitle}
+    intro={p.heroIntro}
+    image="/AVAC.avif"
+    currentPath="/contacto"
+    breadcrumbs={[
+      { label: t.nav.home, href: localePath("/", locale) },
+      { label: t.nav.contact },
+    ]}
+  />
+
+  <main id="conteudo">
+    <QuoteSection
+      locale={locale}
+      variant="light"
+      heading={p.quoteHeading}
+      intro={p.quoteIntro}
+      showServiceShortcuts={true}
+    />
+
+    <section class="pb-16 lg:pb-24" aria-label={p.imageAriaLabel}>
+      <div class="mx-auto w-full max-w-[1200px] px-[18px] sm:px-6">
+        <div class="h-64 overflow-hidden rounded-lg sm:h-80 lg:h-[360px]">
+          <img
+            src="/eletrica.jpg"
+            alt={p.imageAlt}
+            loading="lazy"
+            class="h-full w-full object-cover"
+          />
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <Footer locale={locale} />
+</BaseLayout>

@@ -1,0 +1,58 @@
+@import "tailwindcss";
+
+@theme {
+  --color-azul-marinho: #092451;
+  --color-azul-eletrico: #075BB5;
+  --color-amarelo: #FFC928;
+  --color-cinza-claro: #F5F7FA;
+  --color-whatsapp: #25D366;
+
+  --color-surface: #F5F7FA;
+  --color-on-surface: #191C1E;
+  --color-surface-card: #FFFFFF;
+  --color-surface-low: #EFF1F4;
+  --color-on-surface-variant: #44464F;
+  --color-primary-container: #D9E2FF;
+  --color-on-primary-container: #001943;
+  --color-secondary-container: #D7E3FF;
+  --color-on-secondary-container: #001B3E;
+  --color-tertiary-container: #FFEFD1;
+  --color-on-tertiary-container: #251A00;
+  --color-outline-variant: #C5C6D0;
+
+  --font-display: "Red Hat Display", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Radio Canada Big", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "Red Hat Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 2rem;
+  }
+
+  body {
+    background-color: var(--color-surface);
+    color: var(--color-on-surface);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+
+    .hero-bg-video {
+      display: none;
+    }
+  }
+}

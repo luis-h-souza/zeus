@@ -1,0 +1,48 @@
+---
+import {
+  ALL_LOCALES,
+  DEFAULT_LOCALE,
+  localeMeta,
+  localePath,
+  type Locale,
+} from "../i18n/config";
+import { ui } from "../i18n/ui";
+
+interface Props {
+  locale?: Locale;
+  currentPath?: string;
+}
+
+const { locale = DEFAULT_LOCALE, currentPath = "/" } = Astro.props;
+const label = ui[locale].nav.languageLabel;
+---
+
+<div
+  class="inline-flex items-center gap-0.5 rounded-full border border-white/25 bg-white/10 p-1"
+  role="group"
+  aria-label={label}
+>
+  {
+    ALL_LOCALES.map((code) => {
+      const meta = localeMeta[code];
+      const active = code === locale;
+      return (
+        <a
+          href={localePath(currentPath, code)}
+          hreflang={meta.htmlLang}
+          lang={meta.htmlLang}
+          aria-label={meta.nativeName}
+          aria-current={active ? "true" : undefined}
+          title={meta.nativeName}
+          class={`inline-flex min-h-7 min-w-8 items-center justify-center rounded-full px-2 text-[11px] font-bold tracking-wide transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amarelo ${
+            active
+              ? "bg-amarelo text-azul-marinho"
+              : "text-white/85 hover:bg-white/15 hover:text-white"
+          }`}
+        >
+          {meta.shortLabel}
+        </a>
+      );
+    })
+  }
+</div>

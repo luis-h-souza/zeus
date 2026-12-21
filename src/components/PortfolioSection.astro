@@ -1,0 +1,97 @@
+---
+import { getPortfolioItems } from "../data/portfolio";
+import { DEFAULT_LOCALE, localePath, type Locale } from "../i18n/config";
+import { ui } from "../i18n/ui";
+
+interface Props {
+  locale?: Locale;
+}
+
+const { locale = DEFAULT_LOCALE } = Astro.props;
+const t = ui[locale].portfolioHome;
+const allItems = getPortfolioItems(locale);
+const featuredIds = [
+  "eletrica-quadro-comercial",
+  "solar-residencial",
+  "avac-split-corporativo",
+  "pintura-interior-residencial",
+];
+const projects = featuredIds
+  .map((id) => allItems.find((item) => item.id === id))
+  .filter((item): item is NonNullable<typeof item> => Boolean(item));
+---
+
+<section id="projetos" class="py-20 lg:py-28">
+  <div class="mx-auto w-full max-w-[1200px] px-[18px] sm:px-6">
+    <div class="mx-auto mb-12 max-w-[690px] text-center">
+      <p class="mb-3 text-xs font-bold tracking-[0.15em] text-azul-eletrico uppercase">
+        {t.eyebrow}
+      </p>
+      <h2 class="mb-4 font-display text-[clamp(1.85rem,3.8vw,2.9rem)] leading-[1.15] font-bold tracking-[-0.03em] text-azul-marinho text-balance">
+        {t.heading}
+      </h2>
+      <p class="mx-auto max-w-[610px] text-[15px] leading-[1.65] text-on-surface-variant sm:text-base text-pretty">
+        {t.intro}
+      </p>
+    </div>
+
+    <div class="grid grid-cols-1 items-center gap-8 lg:grid-cols-[1.15fr_0.85fr] lg:gap-16">
+      <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
+        {
+          projects.map((project) => (
+            <figure class="group relative overflow-hidden rounded-lg bg-azul-marinho">
+              <img
+                src={project.image}
+                alt={project.imageAlt}
+                loading="lazy"
+                class="aspect-[4/3] w-full object-cover transition-transform duration-500 group-hover:scale-105"
+              />
+              <figcaption
+                class="absolute inset-x-0 bottom-0 p-4 text-white"
+                style="background: linear-gradient(0deg, rgb(9 36 81 / 92%) 0%, rgb(9 36 81 / 55%) 70%, transparent 100%);"
+              >
+                <span class="block text-[11px] font-semibold tracking-wider text-amarelo uppercase">
+                  {project.categoryLabel}
+                </span>
+                <span class="block font-display text-base font-bold text-white">
+                  {project.title}
+                </span>
+                <span class="mt-0.5 block text-xs text-white/85">
+                  {project.description}
+                </span>
+              </figcaption>
+            </figure>
+          ))
+        }
+      </div>
+
+      <div>
+        <h3 class="mb-4 font-display text-[clamp(1.55rem,2.8vw,2.25rem)] leading-[1.2] font-bold tracking-tight text-azul-marinho text-balance">
+          {t.sideHeading}
+        </h3>
+        <p class="mb-6 text-[15px] leading-[1.65] text-on-surface-variant sm:text-base text-pretty">
+          {t.sideIntro}
+        </p>
+        <a
+          href={localePath("/contacto#orcamento", locale)}
+          class="group inline-flex min-h-10 items-center gap-2 text-[15px] font-bold text-azul-eletrico focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-azul-eletrico"
+        >
+          <span>{t.sideCta}</span>
+          <span class="transition-transform duration-150 group-hover:translate-x-1" aria-hidden="true">
+            &rarr;
+          </span>
+        </a>
+      </div>
+    </div>
+
+    <div class="mt-10 flex justify-center">
+      <a
+        href={localePath("/portfolio", locale)}
+        class="inline-flex min-h-12 items-center justify-center gap-2 rounded-full border border-azul-eletrico px-7 py-3 text-sm font-semibold text-azul-eletrico transition-colors hover:bg-azul-eletrico hover:text-white focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-azul-eletrico"
+      >
+        <span>{t.viewAllCta}</span>
+        <span aria-hidden="true">&rarr;</span>
+      </a>
+    </div>
+  </div>
+</section>

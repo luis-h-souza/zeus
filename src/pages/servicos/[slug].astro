@@ -1,0 +1,19 @@
+---
+import ServiceDetailView from "../../views/ServiceDetailView.astro";
+import { getServicesData, type ServiceDetail } from "../../data/services";
+
+export function getStaticPaths() {
+  return getServicesData("pt").map((service) => ({
+    params: { slug: service.slug },
+    props: { service },
+  }));
+}
+
+interface Props {
+  service: ServiceDetail;
+}
+
+const { service } = Astro.props;
+---
+
+<ServiceDetailView service={service} locale="pt" />

@@ -1,0 +1,174 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import PageHero from "../components/PageHero.astro";
+import ClosingCtaSection from "../components/ClosingCtaSection.astro";
+import Footer from "../components/Footer.astro";
+import { getPortfolioCategories, getPortfolioItems } from "../data/portfolio";
+import { site, getWhatsAppHref } from "../config/site";
+import { DEFAULT_LOCALE, localePath, type Locale } from "../i18n/config";
+import { ui } from "../i18n/ui";
+
+interface Props {
+  locale?: Locale;
+}
+
+const { locale = DEFAULT_LOCALE } = Astro.props;
+const t = ui[locale];
+const p = t.portfolioPage;
+const categories = getPortfolioCategories(locale);
+const items = getPortfolioItems(locale);
+
+const countByCategory = (id: string) =>
+  id === "todos"
+    ? items.length
+    : items.filter((item) => item.category === id).length;
+
+const whatsappHref =
+  getWhatsAppHref(p.whatsappGreeting) ?? localePath("/contacto#orcamento", locale);
+---
+
+<BaseLayout
+  locale={locale}
+  title={`${p.title} | ${site.shortName} — ${t.site.tagline}`}
+  description={p.description}
+>
+  <PageHero
+    locale={locale}
+    eyebrow={p.heroEyebrow}
+    title={p.heroTitle}
+    intro={p.heroIntro}
+    image="/fotovoltaica-telhado.jpg"
+    currentPath="/portfolio"
+    breadcrumbs={[
+      { label: t.nav.home, href: localePath("/", locale) },
+      { label: t.nav.portfolio },
+    ]}
+  >
+    <div slot="actions" class="mt-8">
+      <a
+        href={whatsappHref}
+        target={whatsappHref.startsWith("http") ? "_blank" : undefined}
+        rel={whatsappHref.startsWith("http") ? "noopener noreferrer" : undefined}
+        class="inline-flex min-h-12 items-center justify-center gap-2 rounded-full bg-amarelo px-6 py-3 text-[15px] font-semibold text-azul-marinho shadow-xs transition-transform duration-150 hover:-translate-y-0.5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+      >
+        <span>{p.heroCta}</span>
+        <span aria-hidden="true">&rarr;</span>
+      </a>
+    </div>
+  </PageHero>
+
+  <main id="conteudo">
+    <section id="galeria-completa" class="py-16 lg:py-24">
+      <div class="mx-auto w-full max-w-[1200px] px-[18px] sm:px-6">
+        <div
+          role="tablist"
+          aria-label={p.filterAriaLabel}
+          class="mb-10 flex flex-wrap items-center gap-2"
+        >
+          {
+            categories.map((cat, index) => {
+              const isSelected = index === 0;
+              return (
+                <button
+                  type="button"
+                  role="tab"
+                  aria-selected={isSelected ? "true" : "false"}
+                  data-filter={cat.id}
+                  class={`portfolio-filter-btn min-h-10 cursor-pointer rounded-full px-4 py-2 text-sm font-semibold transition-colors ${
+                    isSelected
+                      ? "bg-azul-marinho text-white"
+                      : "border border-outline-variant bg-surface-card text-on-surface hover:bg-primary-container"
+                  }`}
+                >
+                  {cat.label} ({countByCategory(cat.id)})
+                </button>
+              );
+            })
+          }
+        </div>
+
+        <div class="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
+          {
+            items.map((item) => (
+              <article
+                data-category={item.category}
+                class="portfolio-card group flex h-full flex-col overflow-hidden rounded-xl border border-outline-variant bg-surface-card shadow-xs"
+              >
+                <div class="aspect-video overflow-hidden bg-surface-low">
+                  <img
+                    src={item.image}
+                    alt={item.imageAlt}
+                    loading="lazy"
+                    class={`h-full w-full object-cover transition-transform duration-500 group-hover:scale-105 ${item.objectPosition ?? "object-center"}`}
+                  />
+                </div>
+
+                <div class="flex flex-1 flex-col justify-between gap-4 p-5">
+                  <div>
+                    <span
+                      class={`mb-3 inline-block rounded-full px-2.5 py-1 text-xs font-semibold ${item.badgeClass}`}
+                    >
+                      {item.categoryLabel}
+                    </span>
+                    <h2 class="mb-1.5 font-display text-lg font-bold text-azul-marinho">
+                      {item.title}
+                    </h2>
+                    <p class="text-[14px] leading-[1.55] text-on-surface-variant text-pretty">
+                      {item.description}
+                    </p>
+                  </div>
+
+                  <a
+                    href={localePath(
+                      `/contacto?servico=${encodeURIComponent(item.quoteService)}#orcamento`,
+                      locale
+                    )}
+                    class="inline-flex min-h-10 items-center gap-1.5 text-sm font-semibold text-azul-eletrico hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-azul-eletrico"
+                  >
+                    <span>{p.cardCta}</span>
+                    <span aria-hidden="true">&rarr;</span>
+                  </a>
+                </div>
+              </article>
+            ))
+          }
+        </div>
+      </div>
+    </section>
+
+    <ClosingCtaSection locale={locale} />
+  </main>
+
+  <Footer locale={locale} />
+</BaseLayout>
+
+<script>
+  const filterBtns = document.querySelectorAll<HTMLButtonElement>(".portfolio-filter-btn");
+  const cards = document.querySelectorAll<HTMLElement>(".portfolio-card");
+
+  const activeClasses =
+    "portfolio-filter-btn min-h-10 cursor-pointer rounded-full px-4 py-2 text-sm font-semibold transition-colors bg-azul-marinho text-white";
+  const inactiveClasses =
+    "portfolio-filter-btn min-h-10 cursor-pointer rounded-full px-4 py-2 text-sm font-semibold transition-colors border border-outline-variant bg-surface-card text-on-surface hover:bg-primary-container";
+
+  filterBtns.forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const filter = btn.getAttribute("data-filter") ?? "todos";
+
+      filterBtns.forEach((b) => {
+        b.setAttribute("aria-selected", "false");
+        b.className = inactiveClasses;
+      });
+      btn.setAttribute("aria-selected", "true");
+      btn.className = activeClasses;
+
+      cards.forEach((card) => {
+        if (filter === "todos" || card.getAttribute("data-category") === filter) {
+          card.classList.remove("hidden");
+        } else {
+          card.classList.add("hidden");
+        }
+      });
+    });
+  });
+</script>
