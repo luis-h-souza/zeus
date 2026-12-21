@@ -7,6 +7,7 @@ import { getServicesData } from "../data/services";
 import { site } from "../config/site";
 import { DEFAULT_LOCALE, localePath, type Locale } from "../i18n/config";
 import { ui } from "../i18n/ui";
+import { imageDimensions } from "../lib/images";
 
 interface Props {
   locale?: Locale;
@@ -28,7 +29,7 @@ const services = getServicesData(locale);
     eyebrow={p.heroEyebrow}
     title={p.heroTitle}
     intro={p.heroIntro}
-    image="/eletrica.jpg"
+    image="/img/eletrica.jpg"
     currentPath="/servicos"
     breadcrumbs={[
       { label: t.nav.home, href: localePath("/", locale) },
@@ -64,7 +65,10 @@ const services = getServicesData(locale);
                     <img
                       src={service.image}
                       alt={service.imageAlt}
+                      width={imageDimensions(service.image).width}
+                      height={imageDimensions(service.image).height}
                       loading="lazy"
+                      decoding="async"
                       class={`h-60 w-full rounded-lg object-cover sm:h-72 ${service.objectPosition ?? "object-center"}`}
                     />
                   </div>

@@ -25,7 +25,7 @@ const p = t.privacyPage;
     eyebrow={p.heroEyebrow}
     title={p.heroTitle}
     intro={`${p.heroIntroPrefix} ${site.shortName} — ${t.site.tagline}.`}
-    image="/eletrica.jpg"
+    image="/img/eletrica.jpg"
     currentPath="/privacidade"
     breadcrumbs={[
       { label: t.nav.home, href: localePath("/", locale) },
@@ -77,6 +77,19 @@ const p = t.privacyPage;
                         </span>
                       )}
                       {section.bodyAfterPhone}
+                    </>
+                  )}
+                  {section.link && (
+                    <>
+                      <a
+                        href={section.link.href}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        class="font-semibold text-azul-eletrico underline underline-offset-2"
+                      >
+                        {section.link.text}
+                      </a>
+                      {section.linkText}
                     </>
                   )}
                 </p>

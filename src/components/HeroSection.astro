@@ -15,15 +15,16 @@ const t = ui[locale];
 <header class="relative isolate flex min-h-[700px] flex-col overflow-hidden bg-azul-marinho text-white sm:min-h-[760px] lg:min-h-[min(820px,100svh)]">
   <video
     class="hero-bg-video absolute inset-0 -z-20 h-full w-full object-cover"
-    autoplay
+    poster="/hero-poster.webp"
+    width="1920"
+    height="1080"
     muted
     loop
     playsinline
-    preload="metadata"
+    preload="none"
     aria-hidden="true"
-  >
-    <source src="/video.mp4" type="video/mp4" />
-  </video>
+    data-hero-video
+  ></video>
 
   <div
     class="absolute inset-0 -z-10"
@@ -76,3 +77,40 @@ const t = ui[locale];
     }
   </div>
 </header>
+
+<script>
+  /**
+   * O vídeo do hero pesa 4 MB. Carregá-lo em telemóvel ou em ligações lentas
+   * atrasa o LCP e penaliza os Core Web Vitals.
+   *
+   * Por isso, o ficheiro só é requisitado quando faz sentido:
+   *  - em ecrãs grandes (>= 768px), onde o vídeo é o elemento principal;
+   *  - sem `prefers-reduced-motion`;
+   *  - sem "Save-Data" ativo (modo de poupança de dados).
+   *
+   * Nos restantes casos fica apenas o poster estático (57 KB).
+   */
+  const video = document.querySelector<HTMLVideoElement>("[data-hero-video]");
+
+  if (video) {
+    const connection = (
+      navigator as Navigator & {
+        connection?: { saveData?: boolean };
+      }
+    ).connection;
+
+    const reducedMotion = window.matchMedia(
+      "(prefers-reduced-motion: reduce)"
+    ).matches;
+    const wideScreen = window.matchMedia("(min-width: 768px)").matches;
+    const saveData = Boolean(connection?.saveData);
+
+    if (!reducedMotion && wideScreen && !saveData) {
+      video.src = "/video.mp4";
+      video.load();
+      video.play().catch(() => {
+        /* autoplay bloqueado pelo browser — o poster permanece visível */
+      });
+    }
+  }
+</script>

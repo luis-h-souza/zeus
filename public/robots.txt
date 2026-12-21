@@ -1,0 +1,8 @@
+User-agent: *
+Allow: /
+
+# Bloqueia páginas internas sem valor para indexação
+Disallow: /404
+Disallow: /404.html
+
+Sitemap: https://andresonzeus.pt/sitemap.xml

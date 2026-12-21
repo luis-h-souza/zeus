@@ -3,10 +3,12 @@ import BaseLayout from "../layouts/BaseLayout.astro";
 import PageHero from "../components/PageHero.astro";
 import QuoteSection from "../components/QuoteSection.astro";
 import Footer from "../components/Footer.astro";
+import JsonLd from "../components/JsonLd.astro";
 import type { ServiceDetail } from "../data/services";
 import { site, getWhatsAppHref } from "../config/site";
 import { DEFAULT_LOCALE, localePath, type Locale } from "../i18n/config";
 import { ui } from "../i18n/ui";
+import { faqSchema, serviceSchema } from "../lib/schema";
 
 interface Props {
   service: ServiceDetail;
@@ -23,7 +25,10 @@ const whatsappHref = getWhatsAppHref(service.whatsappIntro) ?? "#orcamento";
   locale={locale}
   title={`${service.name} | ${site.shortName} — ${t.site.tagline}`}
   description={service.heroIntro}
+  ogImage={service.image}
 >
+  <JsonLd data={[serviceSchema(service, locale), faqSchema(service.faqs)]} />
+
   <PageHero
     locale={locale}
     eyebrow={`${service.number} · ${service.segmentLabel}`}

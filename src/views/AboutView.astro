@@ -28,7 +28,7 @@ const whatsappHref =
     eyebrow={p.heroEyebrow}
     title={p.heroTitle}
     intro={p.heroIntro}
-    image="/eletrica.jpg"
+    image="/img/eletrica.jpg"
     currentPath="/sobre"
     breadcrumbs={[
       { label: t.nav.home, href: localePath("/", locale) },
@@ -81,15 +81,21 @@ const whatsappHref =
 
         <div class="relative min-h-[370px] sm:min-h-[450px] lg:min-h-[520px]">
           <img
-            src="/eletrica.jpg"
+            src="/img/eletrica.jpg"
             alt={p.mainImageAlt}
+            width={1920}
+            height={1280}
             loading="lazy"
+            decoding="async"
             class="ml-auto h-[350px] w-[88%] rounded-lg object-cover sm:h-[420px] sm:w-[82%] lg:h-[490px]"
           />
           <img
-            src="/fotovoltaica-telhado.jpg"
+            src="/img/fotovoltaica-telhado.jpg"
             alt={p.detailImageAlt}
+            width={1024}
+            height={683}
             loading="lazy"
+            decoding="async"
             class="absolute bottom-0 left-0 h-[155px] w-[44%] rounded-lg border-[6px] border-surface object-cover shadow-md sm:h-[195px] sm:w-[42%] sm:border-8"
           />
         </div>

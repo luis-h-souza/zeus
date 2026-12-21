@@ -1,7 +1,11 @@
 ---
 import SiteHeader from "./SiteHeader.astro";
+import JsonLd from "./JsonLd.astro";
 import { DEFAULT_LOCALE, type Locale } from "../i18n/config";
 import { ui } from "../i18n/ui";
+import { imageDimensions } from "../lib/images";
+import { breadcrumbSchema } from "../lib/schema";
+import { siteUrl } from "../lib/seo";
 
 interface BreadcrumbItem {
   label: string;
@@ -23,7 +27,7 @@ const {
   eyebrow,
   title,
   intro,
-  image = "/eletrica.jpg",
+  image = "/img/eletrica.jpg",
   imageAlt = "",
   currentPath = "/",
   locale = DEFAULT_LOCALE,
@@ -31,12 +35,28 @@ const {
 } = Astro.props;
 
 const t = ui[locale];
+const heroImage = imageDimensions(image);
+const breadcrumbItems = breadcrumbs.map((crumb) => ({
+  label: crumb.label,
+  href: crumb.href ? siteUrl(crumb.href) : undefined,
+}));
 ---
+
+{
+  breadcrumbItems.length > 0 && (
+    <JsonLd data={breadcrumbSchema(breadcrumbItems)} />
+  )
+}
 
 <header class="relative isolate flex min-h-[460px] flex-col overflow-hidden bg-azul-marinho text-white sm:min-h-[520px]">
   <img
     src={image}
     alt={imageAlt}
+    width={heroImage.width}
+    height={heroImage.height}
+    loading="eager"
+    fetchpriority="high"
+    decoding="async"
     aria-hidden={imageAlt === "" ? "true" : undefined}
     class="absolute inset-0 -z-20 h-full w-full object-cover"
   />

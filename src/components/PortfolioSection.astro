@@ -2,6 +2,7 @@
 import { getPortfolioItems } from "../data/portfolio";
 import { DEFAULT_LOCALE, localePath, type Locale } from "../i18n/config";
 import { ui } from "../i18n/ui";
+import { imageDimensions } from "../lib/images";
 
 interface Props {
   locale?: Locale;
@@ -43,7 +44,10 @@ const projects = featuredIds
               <img
                 src={project.image}
                 alt={project.imageAlt}
+                width={imageDimensions(project.image).width}
+                height={imageDimensions(project.image).height}
                 loading="lazy"
+                decoding="async"
                 class="aspect-[4/3] w-full object-cover transition-transform duration-500 group-hover:scale-105"
               />
               <figcaption

@@ -142,6 +142,9 @@ export interface UiDictionary {
     readonly quoteIntro: string;
     readonly imageAriaLabel: string;
     readonly imageAlt: string;
+    readonly locationHeading: string;
+    readonly locationNote: string;
+    readonly areaLabel: string;
   };
   readonly quoteSection: {
     readonly eyebrow: string;
@@ -191,17 +194,37 @@ export interface UiDictionary {
       readonly bodyBeforePhone?: string;
       readonly bodyAfterPhone?: string;
       readonly body?: string;
+      readonly link?: { readonly text: string; readonly href: string };
+      readonly linkText?: string;
     }[];
+  };
+  readonly notFound: {
+    readonly code: string;
+    readonly title: string;
+    readonly intro: string;
+    readonly homeCta: string;
+    readonly servicesCta: string;
+    readonly contactCta: string;
+    readonly languageTitle: string;
   };
 }
 
 export const ui: Record<Locale, UiDictionary> = {
   pt: {
+    notFound: {
+      code: "404",
+      title: "Página não encontrada",
+      intro: "A página que procura não existe ou foi movida. Utilize os links abaixo para continuar.",
+      homeCta: "Voltar ao início",
+      servicesCta: "Ver serviços",
+      contactCta: "Falar connosco",
+      languageTitle: "Prefere outro idioma?",
+    },
     site: {
-      tagline: "Soluções e Tecnologia",
+      tagline: "Soluções em Tecnologia",
       slogan: "Qualidade, segurança e confiança em um só lugar.",
       description:
-        "Instalações elétricas, energia solar fotovoltaica, AVAC e pinturas em geral para imóveis residenciais, comerciais e industriais em Portugal.",
+        "Instalações elétricas, energia solar fotovoltaica, AVAC e pinturas em geral para imóveis residenciais, comerciais e industriais em Portugal. Empresa sediada em Barreiro, no distrito de Setúbal, a servir toda a Área Metropolitana de Lisboa.",
       schedule: "Atendimento 24 horas",
       footerCopyright: "Todos os direitos reservados.",
       developedBy: "Desenvolvido por",
@@ -244,7 +267,7 @@ export const ui: Record<Locale, UiDictionary> = {
       eyebrow: "Sobre a Andreson Zeus",
       heading: "Qualidade técnica e atendimento rápido 24h.",
       intro:
-        "A Andreson Zeus — Soluções e Tecnologia reúne especialistas em elétrica, energia solar, climatização AVAC e pinturas num único contacto, do diagnóstico à entrega final.",
+        "A Andreson Zeus — Soluções em Tecnologia reúne especialistas em elétrica, energia solar, climatização AVAC e pinturas num único contacto, do diagnóstico à entrega final.",
       pillars: [
         {
           title: "Serviço de Qualidade",
@@ -342,18 +365,18 @@ export const ui: Record<Locale, UiDictionary> = {
     aboutPage: {
       title: "Sobre nós",
       description:
-        "Conheça a Andreson Zeus — Soluções e Tecnologia em Portugal: equipa multidisciplinar em elétrica, energia solar, AVAC e pinturas.",
+        "Conheça a Andreson Zeus — Soluções em Tecnologia, com sede em Barreiro no distrito de Setúbal e a servir toda a Área Metropolitana de Lisboa: equipa multidisciplinar em elétrica, energia solar, AVAC e pinturas.",
       heroEyebrow: "Sobre nós",
       heroTitle: "Soluções técnicas integradas com foco em confiança.",
       heroIntro:
-        "A Andreson Zeus — Soluções e Tecnologia reúne especialistas em instalações elétricas, energia solar, climatização AVAC e pinturas para atender projetos residenciais, comerciais e industriais num só lugar.",
+        "A Andreson Zeus — Soluções em Tecnologia reúne especialistas em instalações elétricas, energia solar, climatização AVAC e pinturas para atender projetos residenciais, comerciais e industriais num só lugar.",
       heroWhatsappCta: "Falar com a equipa",
       heroPortfolioCta: "Ver portfólio",
       whatsappGreeting:
         "Olá! Acedi à página Sobre da Andreson Zeus e gostaria de solicitar um orçamento.",
       storyHeading: "O seu projeto técnico acompanhado do início à entrega.",
       storyParagraph1:
-        "Reunimos num único parceiro técnico em Portugal as quatro frentes mais críticas para a eficiência e conservação de um imóvel: instalações elétricas, energia solar fotovoltaica, climatização AVAC e pinturas.",
+        "Reunimos num único parceiro técnico com sede em Barreiro as quatro frentes mais críticas para a eficiência e conservação de um imóvel: instalações elétricas, energia solar fotovoltaica, climatização AVAC e pinturas, em todo o distrito de Setúbal e na Área Metropolitana de Lisboa.",
       storyParagraph2:
         "Isso permite coordenar prazos sem conflitos entre equipas, manter um padrão consistente de segurança e oferecer comunicação direta do primeiro contacto até à conclusão da obra.",
       storyCta: "Conhecer os serviços",
@@ -422,16 +445,19 @@ export const ui: Record<Locale, UiDictionary> = {
     contactPage: {
       title: "Contacto e Solicitação de Orçamento",
       description:
-        "Entre em contacto com a Andreson Zeus em Portugal pelo WhatsApp, telefone ou formulário de orçamento.",
+        "Entre em contacto com a Andreson Zeus, com sede em Barreiro no distrito de Setúbal, pelo WhatsApp, telefone ou formulário de orçamento. Servimos toda a Área Metropolitana de Lisboa.",
       heroEyebrow: "Estamos disponíveis",
       heroTitle: "Fale com a Andreson Zeus",
       heroIntro:
-        "Atendimento comercial ágil pelo WhatsApp e suporte técnico 24 horas para emergências elétricas em Portugal.",
+        "Atendimento comercial ágil pelo WhatsApp e suporte técnico 24 horas para emergências elétricas em Barreiro e em toda a Área Metropolitana de Lisboa.",
       quoteHeading: "Será um gosto ajudar no seu projeto.",
       quoteIntro:
         "Utilize os canais diretos ou preencha o formulário ao lado para gerar a sua mensagem pronta para o WhatsApp.",
       imageAriaLabel: "Equipa técnica em execução",
       imageAlt: "Instalação elétrica executada com organização pela Andreson Zeus",
+        locationHeading: "Onde estamos",
+        locationNote: "Sede em Barreiro, no distrito de Setúbal.",
+        areaLabel: "Área de serviço",
     },
     quoteSection: {
       eyebrow: "Orçamento rápido",
@@ -497,7 +523,7 @@ export const ui: Record<Locale, UiDictionary> = {
     privacyPage: {
       title: "Política de Privacidade",
       description:
-        "Transparência sobre como os seus dados são utilizados ao solicitar um orçamento na Andreson Zeus — Soluções e Tecnologia.",
+        "Transparência sobre como os seus dados são utilizados ao solicitar um orçamento na Andreson Zeus — Soluções em Tecnologia.",
       heroEyebrow: "Informação legal",
       heroTitle: "Política de Privacidade",
       heroIntroPrefix:
@@ -524,15 +550,42 @@ export const ui: Record<Locale, UiDictionary> = {
             "Pode solicitar a atualização ou eliminação do seu histórico de atendimento a qualquer momento através do e-mail ou pelo telemóvel/WhatsApp ",
           bodyAfterPhone: ".",
         },
+        {
+          title: "5. Enquadramento legal",
+          body: "O tratamento dos dados pessoais rege-se pela Lei n.º 41/2004, de 18 de agosto (lei de proteção de dados pessoais) e, na medida aplicável, pelo Regulamento (UE) 2016/679 do Parlamento Europeu e do Conselho (RGPD). Os fundamentos de licitude são a execução de contrato, o consentimento, o legítimo interesse e o cumprimento de obrigações legais.",
+        },
+        {
+          title: "6. Conservação dos dados",
+          body: "Os contactos comerciais são conservados durante o período necessário à resposta ao pedido e à prossecução da relação contratual, sem prejuízo dos prazos legais de conservação aplicáveis.",
+        },
+        {
+          title: "7. Livro de Reclamações",
+          body: "De acordo com o Decreto-Lei n.º 24/2016, de 26 de fevereiro, existe o Livro de Reclamações, disponível em ",
+          link: { text: "www.livroreclamacoes.pt", href: "https://www.livroreclamacoes.pt" },
+          linkText: ". Pode também enviar a sua reclamação para a morada, e-mail ou telefone indicados na página de contacto.",
+        },
+        {
+          title: "8. Cookies",
+          body: "Este site não utiliza cookies de publicidade, de profiling nem de terceiros. O formulário de orçamento funciona inteiramente no seu navegador: os dados são formatados localmente e enviados apenas por WhatsApp, por iniciativa sua. Se forem introduzidas ferramentas de análise estatística, esta política será atualizada.",
+        },
       ],
     },
   },
   en: {
+    notFound: {
+      code: "404",
+      title: "Page not found",
+      intro: "The page you are looking for does not exist or has been moved. Use the links below to continue.",
+      homeCta: "Back to home",
+      servicesCta: "View services",
+      contactCta: "Contact us",
+      languageTitle: "Prefer another language?",
+    },
     site: {
-      tagline: "Solutions & Technology",
+      tagline: "Solutions in Technology",
       slogan: "Quality, safety, and trust in one place.",
       description:
-        "Electrical installations, solar photovoltaic energy, HVAC, and painting services for residential, commercial, and industrial properties in Portugal.",
+        "Electrical installations, solar photovoltaic energy, HVAC, and painting services for residential, commercial, and industrial properties in Portugal. Based in Barreiro, in the Setúbal district, and serving the whole Lisbon Metropolitan Area.",
       schedule: "24/7 Support",
       footerCopyright: "All rights reserved.",
       developedBy: "Developed by",
@@ -575,7 +628,7 @@ export const ui: Record<Locale, UiDictionary> = {
       eyebrow: "About Andreson Zeus",
       heading: "Technical quality and fast 24/7 support.",
       intro:
-        "Andreson Zeus — Solutions & Technology brings together specialists in electrical systems, solar energy, HVAC climate control, and painting under a single point of contact, from diagnosis to final handover.",
+        "Andreson Zeus — Soluções em Tecnologia brings together specialists in electrical systems, solar energy, HVAC climate control, and painting under a single point of contact, from diagnosis to final handover.",
       pillars: [
         {
           title: "Quality Service",
@@ -674,18 +727,18 @@ export const ui: Record<Locale, UiDictionary> = {
     aboutPage: {
       title: "About us",
       description:
-        "Meet Andreson Zeus — Solutions & Technology in Portugal: a multidisciplinary team for electrical, solar energy, HVAC, and painting.",
+        "Meet Andreson Zeus — Soluções em Tecnologia, based in Barreiro in the Setúbal district and serving the whole Lisbon Metropolitan Area: a multidisciplinary team for electrical, solar energy, HVAC, and painting.",
       heroEyebrow: "About us",
       heroTitle: "Integrated technical solutions built on trust.",
       heroIntro:
-        "Andreson Zeus — Solutions & Technology brings together specialists in electrical installations, solar energy, HVAC, and painting to serve residential, commercial, and industrial projects in Portugal.",
+        "Andreson Zeus — Soluções em Tecnologia brings together specialists in electrical installations, solar energy, HVAC, and painting to serve residential, commercial, and industrial projects in Portugal.",
       heroWhatsappCta: "Talk to our team",
       heroPortfolioCta: "View portfolio",
       whatsappGreeting:
         "Hello! I visited the About page on Andreson Zeus and would like to request a quote.",
       storyHeading: "Your technical project supported from start to handover.",
       storyParagraph1:
-        "We bring together in Portugal a single technical partner for the four key pillars of property efficiency and maintenance: electrical installations, solar photovoltaic energy, HVAC climate control, and painting.",
+        "We bring together, based in Barreiro in the Setúbal district, a single technical partner for the four key pillars of property efficiency and maintenance: electrical installations, solar photovoltaic energy, HVAC climate control, and painting, across the whole Lisbon Metropolitan Area.",
       storyParagraph2:
         "This lets us coordinate schedules without friction between trades, maintain consistent safety standards, and provide direct communication from first contact to completion.",
       storyCta: "Explore services",
@@ -754,16 +807,19 @@ export const ui: Record<Locale, UiDictionary> = {
     contactPage: {
       title: "Contact & Quote Request",
       description:
-        "Contact Andreson Zeus in Portugal via WhatsApp, phone, or our structured quote form.",
+        "Contact Andreson Zeus in Barreiro, in the Setúbal district, via WhatsApp, phone, or our structured quote form. We serve the whole Lisbon Metropolitan Area.",
       heroEyebrow: "We are ready to help",
       heroTitle: "Contact Andreson Zeus",
       heroIntro:
-        "Fast commercial support on WhatsApp and 24/7 technical assistance for electrical emergencies in Portugal.",
+        "Fast commercial support on WhatsApp and 24/7 technical assistance for electrical emergencies in Barreiro and across the Lisbon Metropolitan Area.",
       quoteHeading: "We will be glad to help with your project.",
       quoteIntro:
         "Use our direct channels or fill out the form alongside to generate a ready-to-send WhatsApp message.",
       imageAriaLabel: "Technical team at work",
       imageAlt: "Clean electrical installation carried out by Andreson Zeus",
+        locationHeading: "Where we are",
+        locationNote: "Headquarters in Barreiro, in the Setúbal district.",
+        areaLabel: "Service area",
     },
     quoteSection: {
       eyebrow: "Fast quote",
@@ -829,7 +885,7 @@ export const ui: Record<Locale, UiDictionary> = {
     privacyPage: {
       title: "Privacy Policy",
       description:
-        "Transparency on how your data is handled when requesting a quote from Andreson Zeus — Solutions & Technology.",
+        "Transparency on how your data is handled when requesting a quote from Andreson Zeus — Soluções em Tecnologia.",
       heroEyebrow: "Legal information",
       heroTitle: "Privacy Policy",
       heroIntroPrefix:
@@ -855,15 +911,42 @@ export const ui: Record<Locale, UiDictionary> = {
             "You may request updates or deletion of your service history at any time via email or by phone/WhatsApp at ",
           bodyAfterPhone: ".",
         },
+        {
+          title: "5. Legal framework",
+          body: "The processing of personal data is governed by Lei n.º 41/2004 of 18 August (personal data protection law) and, where applicable, Regulation (EU) 2016/679 of the European Parliament and of the Council (GDPR). The legal bases are performance of a contract, consent, legitimate interest and compliance with legal obligations.",
+        },
+        {
+          title: "6. Data retention",
+          body: "Commercial contacts are kept for the period necessary to answer the request and to pursue the contractual relationship, without prejudice to applicable statutory retention periods.",
+        },
+        {
+          title: "7. Complaints book",
+          body: "Under Decree-Law No. 24/2016 of 26 February, the Livro de Reclamações is available at ",
+          link: { text: "www.livroreclamacoes.pt", href: "https://www.livroreclamacoes.pt" },
+          linkText: ". You may also send your complaint to the address, e-mail or phone listed on the contact page.",
+        },
+        {
+          title: "8. Cookies",
+          body: "This site uses no advertising, profiling or third-party cookies. The quote form works entirely in your browser: the data is formatted locally and sent only via WhatsApp, at your initiative. If analytics tools are introduced, this policy will be updated.",
+        },
       ],
     },
   },
   es: {
+    notFound: {
+      code: "404",
+      title: "Página no encontrada",
+      intro: "La página que busca no existe o ha sido movida. Utilice los enlaces siguientes para continuar.",
+      homeCta: "Volver al inicio",
+      servicesCta: "Ver servicios",
+      contactCta: "Contáctenos",
+      languageTitle: "¿Prefiere otro idioma?",
+    },
     site: {
-      tagline: "Soluciones y Tecnología",
+      tagline: "Soluciones en Tecnología",
       slogan: "Calidad, seguridad y confianza en un solo lugar.",
       description:
-        "Instalaciones eléctricas, energía solar fotovoltaica, climatización (HVAC) y pintura en general para inmuebles residenciales, comerciales e industriales en Portugal.",
+        "Instalaciones eléctricas, energía solar fotovoltaica, climatización (HVAC) y pintura en general para inmuebles residenciales, comerciales e industriales en Portugal. Empresa con sede en Barreiro, en el distrito de Setúbal, que cubre toda el Área Metropolitana de Lisboa.",
       schedule: "Atención 24 horas",
       footerCopyright: "Todos los derechos reservados.",
       developedBy: "Desarrollado por",
@@ -906,7 +989,7 @@ export const ui: Record<Locale, UiDictionary> = {
       eyebrow: "Sobre Andreson Zeus",
       heading: "Calidad técnica y atención rápida 24h.",
       intro:
-        "Andreson Zeus — Soluciones y Tecnología reúne especialistas en electricidad, energía solar, climatización y pintura en un único contacto, desde el diagnóstico hasta la entrega final.",
+        "Andreson Zeus — Soluções em Tecnologia reúne especialistas en electricidad, energía solar, climatización y pintura en un único contacto, desde el diagnóstico hasta la entrega final.",
       pillars: [
         {
           title: "Servicio de Calidad",
@@ -1005,18 +1088,18 @@ export const ui: Record<Locale, UiDictionary> = {
     aboutPage: {
       title: "Sobre nosotros",
       description:
-        "Conozca Andreson Zeus — Soluciones y Tecnología en Portugal: equipo multidisciplinar en electricidad, energía solar, climatización y pintura.",
+        "Conozca Andreson Zeus — Soluções em Tecnologia, con sede en Barreiro en el distrito de Setúbal y cobertura de toda el Área Metropolitana de Lisboa: equipo multidisciplinar en electricidad, energía solar, climatización y pintura.",
       heroEyebrow: "Sobre nosotros",
       heroTitle: "Soluciones técnicas integradas basadas en la confianza.",
       heroIntro:
-        "Andreson Zeus — Soluciones y Tecnología reúne especialistas en instalaciones eléctricas, energía solar, climatización y pintura para atender proyectos residenciales, comerciales e industriales en Portugal.",
+        "Andreson Zeus — Soluções em Tecnologia reúne especialistas en instalaciones eléctricas, energía solar, climatización y pintura para atender proyectos residenciales, comerciales e industriales en Portugal.",
       heroWhatsappCta: "Hablar con el equipo",
       heroPortfolioCta: "Ver portafolio",
       whatsappGreeting:
         "¡Hola! He visitado la página Sobre nosotros de Andreson Zeus y me gustaría solicitar un presupuesto.",
       storyHeading: "Su proyecto técnico acompañado de principio a fin.",
       storyParagraph1:
-        "Reunimos en Portugal a un único socio técnico para los cuatro frentes clave en la eficiencia y conservación de un inmueble: instalaciones eléctricas, energía solar fotovoltaica, climatización y pintura.",
+        "Reunimos, con sede en Barreiro en el distrito de Setúbal, a un único socio técnico para los cuatro frentes clave en la eficiencia y conservación de un inmueble: instalaciones eléctricas, energía solar fotovoltaica, climatización y pintura, en todo el distrito de Setúbal y el Área Metropolitana de Lisboa.",
       storyParagraph2:
         "Esto permite coordinar plazos sin conflictos entre gremios, mantener un estándar constante de seguridad y ofrecer comunicación directa hasta la finalización de la obra.",
       storyCta: "Conocer los servicios",
@@ -1085,16 +1168,19 @@ export const ui: Record<Locale, UiDictionary> = {
     contactPage: {
       title: "Contacto y Solicitud de Presupuesto",
       description:
-        "Contacte con Andreson Zeus en Portugal por WhatsApp, teléfono o formulario de presupuesto.",
+        "Contacte con Andreson Zeus en Barreiro, en el distrito de Setúbal, por WhatsApp, teléfono o formulario de presupuesto. Cubrimos toda el Área Metropolitana de Lisboa.",
       heroEyebrow: "Estamos disponibles",
       heroTitle: "Hable con Andreson Zeus",
       heroIntro:
-        "Atención comercial ágil por WhatsApp y soporte técnico 24 horas para urgencias eléctricas en Portugal.",
+        "Atención comercial ágil por WhatsApp y soporte técnico 24 horas para urgencias eléctricas en Barreiro y en toda el Área Metropolitana de Lisboa.",
       quoteHeading: "Será un placer ayudarle con su proyecto.",
       quoteIntro:
         "Utilice los canales directos o rellene el formulario adjunto para generar su mensaje listo para WhatsApp.",
       imageAriaLabel: "Equipo técnico en ejecución",
       imageAlt: "Instalación eléctrica ejecutada con orden por Andreson Zeus",
+        locationHeading: "Dónde estamos",
+        locationNote: "Sede en Barreiro, en el distrito de Setúbal.",
+        areaLabel: "Área de servicio",
     },
     quoteSection: {
       eyebrow: "Presupuesto rápido",
@@ -1160,7 +1246,7 @@ export const ui: Record<Locale, UiDictionary> = {
     privacyPage: {
       title: "Política de Privacidad",
       description:
-        "Transparencia sobre cómo se utilizan sus datos al solicitar un presupuesto en Andreson Zeus — Soluciones y Tecnología.",
+        "Transparencia sobre cómo se utilizan sus datos al solicitar un presupuesto en Andreson Zeus — Soluções em Tecnologia.",
       heroEyebrow: "Información legal",
       heroTitle: "Política de Privacidad",
       heroIntroPrefix:
@@ -1187,15 +1273,42 @@ export const ui: Record<Locale, UiDictionary> = {
             "Puede solicitar la actualización o eliminación de su historial de atención en cualquier momento por correo electrónico o por teléfono/WhatsApp al ",
           bodyAfterPhone: ".",
         },
+        {
+          title: "5. Marco legal",
+          body: "El tratamiento de datos personales se rige por la Ley n.º 41/2004, de 18 de agosto (ley de protección de datos personales) y, en la medida aplicable, por el Reglamento (UE) 2016/679 del Parlamento Europeo y del Consejo (RGPD). Las bases legales son la ejecución del contrato, el consentimiento, el interés legítimo y el cumplimiento de obligaciones legales.",
+        },
+        {
+          title: "6. Conservación de los datos",
+          body: "Los contactos comerciales se conservan durante el período necesario para responder a la solicitud y para desarrollar la relación contractual, sin perjuicio de los plazos legales de conservación aplicables.",
+        },
+        {
+          title: "7. Libro de Reclamaciones",
+          body: "Según el Decreto-Ley n.º 24/2016, de 26 de febrero, existe el Libro de Reclamaciones, disponible en ",
+          link: { text: "www.livroreclamacoes.pt", href: "https://www.livroreclamacoes.pt" },
+          linkText: ". También puede enviar su reclamación a la dirección, correo electrónico o teléfono indicados en la página de contacto.",
+        },
+        {
+          title: "8. Cookies",
+          body: "Este sitio no utiliza cookies publicitarias, de profiling ni de terceros. El formulario de presupuesto funciona íntegramente en su navegador: los datos se formatean localmente y se envían solo por WhatsApp, por iniciativa propia. Si se incorporan herramientas de análisis estadístico, esta política se actualizará.",
+        },
       ],
     },
   },
   fr: {
+    notFound: {
+      code: "404",
+      title: "Page introuvable",
+      intro: "La page que vous recherchez n'existe pas ou a été déplacée. Utilisez les liens ci-dessous pour continuer.",
+      homeCta: "Retour à l'accueil",
+      servicesCta: "Voir les services",
+      contactCta: "Nous contacter",
+      languageTitle: "Vous préférez une autre langue ?",
+    },
     site: {
-      tagline: "Solutions et Technologie",
+      tagline: "Solutions en Technologie",
       slogan: "Qualité, sécurité et confiance en un seul endroit.",
       description:
-        "Installations électriques, énergie solaire photovoltaïque, CVC/climatisation et peinture générale pour biens résidentiels, commerciaux et industriels au Portugal.",
+        "Installations électriques, énergie solaire photovoltaïque, CVC/climatisation et peinture générale pour biens résidentiels, commerciaux et industriels au Portugal. Entreprise établie à Barreiro, dans le district de Setúbal, couvrant toute l'aire métropolitaine de Lisbonne.",
       schedule: "Intervention 24h/24",
       footerCopyright: "Tous droits réservés.",
       developedBy: "Développé par",
@@ -1238,7 +1351,7 @@ export const ui: Record<Locale, UiDictionary> = {
       eyebrow: "À propos d'Andreson Zeus",
       heading: "Qualité technique et intervention rapide 24h/24.",
       intro:
-        "Andreson Zeus — Solutions et Technologie réunit des spécialistes en électricité, énergie solaire, climatisation CVC et peinture en un seul interlocuteur, du diagnostic à la livraison.",
+        "Andreson Zeus — Soluções em Tecnologia réunit des spécialistes en électricité, énergie solaire, climatisation CVC et peinture en un seul interlocuteur, du diagnostic à la livraison.",
       pillars: [
         {
           title: "Service de Qualité",
@@ -1337,18 +1450,18 @@ export const ui: Record<Locale, UiDictionary> = {
     aboutPage: {
       title: "À propos",
       description:
-        "Découvrez Andreson Zeus — Solutions et Technologie au Portugal : équipe pluridisciplinaire en électricité, énergie solaire, climatisation CVC et peinture.",
+        "Découvrez Andreson Zeus — Soluções em Tecnologia, établie à Barreiro dans le district de Setúbal et couvrant toute l'aire métropolitaine de Lisbonne : équipe pluridisciplinaire en électricité, énergie solaire, climatisation CVC et peinture.",
       heroEyebrow: "À propos",
       heroTitle: "Des solutions techniques intégrées fondées sur la confiance.",
       heroIntro:
-        "Andreson Zeus — Solutions et Technologie réunit des spécialistes en installations électriques, énergie solaire, climatisation CVC et peinture pour accompagner vos projets résidentiels, commerciaux et industriels au Portugal.",
+        "Andreson Zeus — Soluções em Tecnologia réunit des spécialistes en installations électriques, énergie solaire, climatisation CVC et peinture pour accompagner vos projets résidentiels, commerciaux et industriels au Portugal.",
       heroWhatsappCta: "Parler à l'équipe",
       heroPortfolioCta: "Voir les réalisations",
       whatsappGreeting:
         "Bonjour ! J'ai consulté la page À propos d'Andreson Zeus et je souhaite demander un devis.",
       storyHeading: "Votre projet technique suivi du début à la remise des clés.",
       storyParagraph1:
-        "Nous réunissons au Portugal un interlocuteur unique pour les quatre piliers essentiels de la performance et de l'entretien d'un bien : électricité, énergie solaire photovoltaïque, climatisation CVC et peinture.",
+        "Nous réunissons, établis à Barreiro dans le district de Setúbal, un interlocuteur unique pour les quatre piliers essentiels de la performance et de l'entretien d'un bien : électricité, énergie solaire photovoltaïque, climatisation CVC et peinture, dans tout le district de Setúbal et l'aire métropolitaine de Lisbonne.",
       storyParagraph2:
         "Cela permet de coordonner les délais sans friction entre corps de métier, d'assurer un niveau constant de sécurité et de garder un contact direct jusqu'à la fin des travaux.",
       storyCta: "Découvrir les services",
@@ -1417,16 +1530,19 @@ export const ui: Record<Locale, UiDictionary> = {
     contactPage: {
       title: "Contact et demande de devis",
       description:
-        "Contactez Andreson Zeus au Portugal par WhatsApp, téléphone ou via notre formulaire de devis.",
+        "Contactez Andreson Zeus à Barreiro, dans le district de Setúbal, par WhatsApp, téléphone ou via notre formulaire de devis. Nous couvrons toute l'aire métropolitaine de Lisbonne.",
       heroEyebrow: "À votre écoute",
       heroTitle: "Contacter Andreson Zeus",
       heroIntro:
-        "Réponse commerciale rapide sur WhatsApp et assistance technique 24h/24 pour les urgences électriques au Portugal.",
+        "Réponse commerciale rapide sur WhatsApp et assistance technique 24h/24 pour les urgences électriques à Barreiro et dans toute l'aire métropolitaine de Lisbonne.",
       quoteHeading: "Nous serons ravis de vous accompagner.",
       quoteIntro:
         "Utilisez nos canaux directs ou remplissez le formulaire ci-contre pour générer votre message prêt pour WhatsApp.",
       imageAriaLabel: "Équipe technique en intervention",
       imageAlt: "Installation électrique réalisée avec soin par Andreson Zeus",
+        locationHeading: "Où sommes-nous",
+        locationNote: "Siège à Barreiro, dans le district de Setúbal.",
+        areaLabel: "Zone d'intervention",
     },
     quoteSection: {
       eyebrow: "Devis rapide",
@@ -1492,7 +1608,7 @@ export const ui: Record<Locale, UiDictionary> = {
     privacyPage: {
       title: "Politique de confidentialité",
       description:
-        "Transparence sur l'utilisation de vos données lors d'une demande de devis auprès d'Andreson Zeus — Solutions et Technologie.",
+        "Transparence sur l'utilisation de vos données lors d'une demande de devis auprès d'Andreson Zeus — Soluções em Tecnologia.",
       heroEyebrow: "Informations légales",
       heroTitle: "Politique de confidentialité",
       heroIntroPrefix:
@@ -1518,6 +1634,24 @@ export const ui: Record<Locale, UiDictionary> = {
           bodyBeforePhone:
             "Vous pouvez demander la mise à jour ou la suppression de votre historique d'échange à tout moment par e-mail ou par téléphone/WhatsApp au ",
           bodyAfterPhone: ".",
+        },
+        {
+          title: "5. Cadre juridique",
+          body: "Le traitement des données à caractère personnel est régi par la loi n.º 41/2004 du 18 août (loi sur la protection des données à caractère personnel) et, dans la mesure applicable, par le règlement (UE) 2016/679 du Parlement européen et du Conseil (RGPD). Les bases légales sont l'exécution du contrat, le consentement, l'intérêt légitime et le respect des obligations légales.",
+        },
+        {
+          title: "6. Conservation des données",
+          body: "Les contacts commerciaux sont conservés pendant la période nécessaire à la réponse à la demande et à la poursuite de la relation contractuelle, sans préjudice des délais légaux de conservation.",
+        },
+        {
+          title: "7. Livre des Réclamations",
+          body: "En application du décret-loi n.º 24/2016 du 26 février, le Livre de Réclamações est accessible sur ",
+          link: { text: "www.livroreclamacoes.pt", href: "https://www.livroreclamacoes.pt" },
+          linkText: ". Vous pouvez également adresser votre réclamation à l'adresse, à l'adresse e-mail ou au téléphone indiqués sur la page de contact.",
+        },
+        {
+          title: "8. Cookies",
+          body: "Ce site n'utilise aucun cookie publicitaire, de profilage ni de tiers. Le formulaire de devis fonctionne entièrement dans votre navigateur : les données sont formatées localement et envoyées uniquement via WhatsApp, à votre initiative. Si des outils d'analyse statistique sont ajoutés, cette politique sera mise à jour.",
         },
       ],
     },

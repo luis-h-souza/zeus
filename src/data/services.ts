@@ -62,7 +62,7 @@ const servicesPt: readonly ServiceDetail[] = [
       "Projetos, montagens de quadros elétricos, iluminação, ligação à terra e manutenção de emergência 24h com segurança técnica e conformidade normativa.",
     summary:
       "Quadros elétricos, iluminação LED, tomadas, ligação à terra e manutenção de emergência 24h.",
-    image: "/eletrica.jpg",
+    image: "/img/eletrica.jpg",
     imageAlt: "Quadro elétrico organizado com disjuntores e cablagem identificada",
     whatsappIntro:
       "Olá! Acedi ao site da Andreson Zeus e gostaria de solicitar um orçamento para instalações elétricas.",
@@ -185,7 +185,7 @@ const servicesPt: readonly ServiceDetail[] = [
       "Dimensionamento personalizado, instalação de painéis solares e inversores de elevada eficiência para reduzir a sua fatura de eletricidade com segurança.",
     summary:
       "Dimensionamento e montagem de painéis solares e inversores para reduzir a sua fatura de energia.",
-    image: "/fotovoltaica-telhado.jpg",
+    image: "/img/fotovoltaica-telhado.jpg",
     imageAlt: "Painéis solares fotovoltaicos instalados sobre cobertura residencial",
     whatsappIntro:
       "Olá! Acedi ao site da Andreson Zeus e gostaria de solicitar um orçamento para energia solar.",
@@ -308,7 +308,7 @@ const servicesPt: readonly ServiceDetail[] = [
       "Conforto térmico, ar mais limpo e menor consumo elétrico. Realizamos instalação técnica, higienização, carga de gás e manutenção para residências e empresas.",
     summary:
       "Instalação técnica, carga de gás, higienização e manutenção preventiva de sistemas de climatização.",
-    image: "/AVAC.avif",
+    image: "/img/AVAC.webp",
     imageAlt: "Técnico a inspecionar tubagem e ligações de sistema AVAC",
     whatsappIntro:
       "Olá! Acedi ao site da Andreson Zeus e gostaria de solicitar um orçamento para AVAC.",
@@ -432,7 +432,7 @@ const servicesPt: readonly ServiceDetail[] = [
       "Preparação rigorosa de superfícies, pintura interior e exterior, impermeabilização e proteção de mobiliário para renovar o seu espaço sem sujidade.",
     summary:
       "Preparação de superfícies, pintura interior e exterior, impermeabilização e acabamento limpo.",
-    image: "/pintura.avif",
+    image: "/img/pintura.webp",
     imageAlt: "Profissional a executar pintura interior junto ao teto",
     objectPosition: "object-top",
     whatsappIntro:
@@ -559,7 +559,7 @@ const servicesEn: readonly ServiceDetail[] = [
       "Electrical design, distribution board assembly, lighting, grounding, and 24/7 emergency maintenance with technical safety and code compliance.",
     summary:
       "Distribution panels, LED lighting, outlets, grounding, and 24/7 emergency maintenance.",
-    image: "/eletrica.jpg",
+    image: "/img/eletrica.jpg",
     imageAlt: "Organized electrical panel with breakers and labeled wiring",
     whatsappIntro:
       "Hello! I visited the Andreson Zeus website and would like a quote for electrical installations.",
@@ -682,7 +682,7 @@ const servicesEn: readonly ServiceDetail[] = [
       "Custom sizing, solar panel installation, and high-efficiency inverters to lower your electricity bill safely.",
     summary:
       "Sizing and installation of solar panels and inverters to lower your electricity bill.",
-    image: "/fotovoltaica-telhado.jpg",
+    image: "/img/fotovoltaica-telhado.jpg",
     imageAlt: "Photovoltaic solar panels installed on a residential roof",
     whatsappIntro:
       "Hello! I visited the Andreson Zeus website and would like a quote for solar energy.",
@@ -805,7 +805,7 @@ const servicesEn: readonly ServiceDetail[] = [
       "Thermal comfort, cleaner air, and lower energy usage. We provide technical installation, deep cleaning, refrigerant charging, and maintenance.",
     summary:
       "Technical installation, refrigerant recharge, sanitization, and preventive HVAC maintenance.",
-    image: "/AVAC.avif",
+    image: "/img/AVAC.webp",
     imageAlt: "Technician inspecting HVAC piping and connections",
     whatsappIntro:
       "Hello! I visited the Andreson Zeus website and would like a quote for HVAC services.",
@@ -928,7 +928,7 @@ const servicesEn: readonly ServiceDetail[] = [
       "Thorough surface preparation, interior and exterior painting, waterproofing, and full furniture protection to refresh your space cleanly.",
     summary:
       "Surface prep, interior and exterior painting, waterproofing, and spotless finishes.",
-    image: "/pintura.avif",
+    image: "/img/pintura.webp",
     imageAlt: "Painter applying clean interior finish near ceiling",
     objectPosition: "object-top",
     whatsappIntro:
@@ -1055,7 +1055,7 @@ const servicesEs: readonly ServiceDetail[] = [
       "Proyectos, montaje de cuadros eléctricos, iluminación, puesta a tierra y mantenimiento de urgencia 24h con seguridad técnica y cumplimiento normativo.",
     summary:
       "Cuadros eléctricos, iluminación LED, tomas, puesta a tierra y mantenimiento urgente 24h.",
-    image: "/eletrica.jpg",
+    image: "/img/eletrica.jpg",
     imageAlt: "Cuadro eléctrico organizado con magnetotérmicos y cableado identificado",
     whatsappIntro:
       "¡Hola! He visitado la web de Andreson Zeus y me gustaría solicitar presupuesto para instalaciones eléctricas.",
@@ -1178,7 +1178,7 @@ const servicesEs: readonly ServiceDetail[] = [
       "Dimensionamiento a medida, instalación de paneles solares e inversores de alta eficiencia para reducir su factura eléctrica con seguridad.",
     summary:
       "Dimensionamiento e instalación de paneles solares e inversores para reducir su factura eléctrica.",
-    image: "/fotovoltaica-telhado.jpg",
+    image: "/img/fotovoltaica-telhado.jpg",
     imageAlt: "Paneles solares fotovoltaicos instalados sobre cubierta residencial",
     whatsappIntro:
       "¡Hola! He visitado la web de Andreson Zeus y me gustaría solicitar presupuesto para energía solar.",
@@ -1301,7 +1301,7 @@ const servicesEs: readonly ServiceDetail[] = [
       "Confort térmico, aire más limpio y menor consumo eléctrico. Realizamos instalación técnica, higienización, carga de gas y mantenimiento.",
     summary:
       "Instalación técnica, carga de gas, higienización y mantenimiento preventivo de climatización.",
-    image: "/AVAC.avif",
+    image: "/img/AVAC.webp",
     imageAlt: "Técnico revisando tuberías y conexiones de climatización AVAC",
     whatsappIntro:
       "¡Hola! He visitado la web de Andreson Zeus y me gustaría solicitar presupuesto para climatización (AVAC).",
@@ -1424,7 +1424,7 @@ const servicesEs: readonly ServiceDetail[] = [
       "Preparación minuciosa de superficies, pintura interior y exterior, impermeabilización y protección de mobiliario para renovar su espacio sin suciedad.",
     summary:
       "Preparación de superficies, pintura interior y exterior, impermeabilización y acabado limpio.",
-    image: "/pintura.avif",
+    image: "/img/pintura.webp",
     imageAlt: "Profesional aplicando pintura interior junto al techo",
     objectPosition: "object-top",
     whatsappIntro:
@@ -1551,7 +1551,7 @@ const servicesFr: readonly ServiceDetail[] = [
       "Études, montage de tableaux électriques, éclairage, mise à la terre et dépannage d'urgence 24h/24 avec sécurité technique et conformité aux normes.",
     summary:
       "Tableaux électriques, éclairage LED, prises, mise à la terre et dépannage d'urgence 24h/24.",
-    image: "/eletrica.jpg",
+    image: "/img/eletrica.jpg",
     imageAlt: "Tableau électrique organisé avec disjoncteurs et câblage identifié",
     whatsappIntro:
       "Bonjour ! J'ai consulté le site d'Andreson Zeus et je souhaite un devis pour des installations électriques.",
@@ -1674,7 +1674,7 @@ const servicesFr: readonly ServiceDetail[] = [
       "Dimensionnement sur mesure, pose de panneaux solaires et onduleurs haute efficacité pour réduire durablement votre facture d'électricité.",
     summary:
       "Dimensionnement et pose de panneaux solaires et d'onduleurs pour réduire votre facture énergétique.",
-    image: "/fotovoltaica-telhado.jpg",
+    image: "/img/fotovoltaica-telhado.jpg",
     imageAlt: "Panneaux solaires photovoltaïques installés sur une toiture résidentielle",
     whatsappIntro:
       "Bonjour ! J'ai consulté le site d'Andreson Zeus et je souhaite un devis pour l'énergie solaire.",
@@ -1797,7 +1797,7 @@ const servicesFr: readonly ServiceDetail[] = [
       "Confort thermique, air plus sain et consommation maîtrisée. Pose technique, nettoyage complet, recharge de fluide et maintenance préventive.",
     summary:
       "Installation technique, recharge de gaz, désinfection et maintenance préventive de climatisation.",
-    image: "/AVAC.avif",
+    image: "/img/AVAC.webp",
     imageAlt: "Technicien contrôlant les conduites et raccordements d'un système CVC",
     whatsappIntro:
       "Bonjour ! J'ai consulté le site d'Andreson Zeus et je souhaite un devis pour la climatisation (CVC).",
@@ -1920,7 +1920,7 @@ const servicesFr: readonly ServiceDetail[] = [
       "Préparation rigoureuse des supports, peinture intérieure et extérieure, imperméabilisation et protection du mobilier pour rénover sans contrainte.",
     summary:
       "Préparation des supports, peinture intérieure et extérieure, imperméabilisation et finitions propres.",
-    image: "/pintura.avif",
+    image: "/img/pintura.webp",
     imageAlt: "Peintre réalisant une finition intérieure soignée près du plafond",
     objectPosition: "object-top",
     whatsappIntro:
