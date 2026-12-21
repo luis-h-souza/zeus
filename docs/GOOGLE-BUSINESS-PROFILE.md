@@ -134,6 +134,16 @@ O perfil não aparece no Google Maps até ser verificado. Métodos disponíveis 
 
 > Todos os métodos exigem que os dados do GBP batam certo com a morada real e com o site. Ter o site publicado **antes** de pedir a verificação reduz grandemente a taxa de recusa.
 
+### Onde largar o pin no mapa
+
+Ao definir a localização no GBP, usar exatamente estas coordenadas (já publicadas no site, no JSON-LD):
+
+```
+38.66247002891484, -9.067647857670242
+```
+
+Se largarem o pin noutro sítio, o Google passa a tratar o perfil como uma empresa diferente da que está no site — e a correspondência entre o Business Profile e as páginas fica quebrada.
+
 ---
 
 ## 8. Depois de verificado — o que manter

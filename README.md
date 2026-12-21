@@ -53,14 +53,10 @@ npm run preview
 
 ### Antes de publicar — dados pendentes
 
-**Já confirmado:** sede em **Barreiro**, distrito de **Setúbal**, a servir toda a **Área Metropolitana de Lisboa** (12 concelhos em `serviceAreas`).
+**Já confirmado:** **Rua Alto do Pinheiro, N.º 3, 2830-130 Barreiro** (distrito de Setúbal), a servir toda a **Área Metropolitana de Lisboa** (12 concelhos em `serviceAreas`). NIF **339455772**. Coordenadas: `38.66247, -9.067648`.
 
-`src/config/site.ts` tem ainda campos marcados como **PENDENTE**:
+`src/config/site.ts` tem ainda um campo marcado como **PENDENTE**:
 
-- `address.streetAddress` — rua e número do escritório
-- `address.postalCode` — código postal
-- `geo` — coordenadas **exatas** do escritório (hoje é a coordenada aproximada da cidade de Barreiro; coordenadas erradas quebram a correspondência com o Google Business Profile)
-- `nif` — NIF da empresa
 - `sameAs` — links para o Google Business Profile e redes sociais
 
 O `openingHours` está definido como 24 horas/dia, alinhado com o "Atendimento 24 horas" do site — confirmar.

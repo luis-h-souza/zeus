@@ -54,12 +54,6 @@ export interface SiteConfig {
  *  - Distrito de Setúbal, servicing toda a Área Metropolitana de Lisboa (AML)
  *
  * Ainda por confirmar:
- *  - geo  → as coordenadas atuais são o centroide da localidade
- *           (Bairro das Palmeiras) obtidas por geocodificação do código
- *           postal. Substituir pelas coordenadas EXATAS do número 3 —
- *           coordenadas erradas quebram a correspondência com o
- *           Google Business Profile.
- *  - nif  → NIF da empresa
  *  - sameAs → perfis Google Business Profile / Facebook / LinkedIn
  * ============================================================================
  */
@@ -91,10 +85,10 @@ export const site: SiteConfig = {
     postalCode: "2830-130",
     addressCountry: "PT",
   },
-  // PENDENTE: substituir pelo pin exato do n.º 3 (hoje: centroide da localidade)
+  // Coordenadas exatas do escritório (Rua Alto do Pinheiro, N.º 3)
   geo: {
-    latitude: 38.66298,
-    longitude: -9.06421,
+    latitude: 38.66247,
+    longitude: -9.067648,
   },
   openingHours: [
     {
