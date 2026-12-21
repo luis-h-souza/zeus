@@ -78,6 +78,40 @@ O `openingHours` está definido como 24 horas/dia, alinhado com o "Atendimento 2
 
 ---
 
+## Publicação (Cloudflare)
+
+O site é 100% estático e é publicado como **Cloudflare Worker com Static Assets** (sem código no Worker — apenas a pasta `dist/`).
+
+```sh
+npm run deploy        # build + wrangler deploy
+npm run deploy:dry    # build + valida sem publicar
+```
+
+A configuração está em `wrangler.jsonc`:
+
+| Opção | Valor | Porquê |
+| --- | --- | --- |
+| `assets.directory` | `./dist` | Saída do `npm run build` |
+| `assets.not_found_handling` | `404-page` | Serve o `404.html` (com `noindex`) em vez da página genérica |
+| `assets.html_handling` | `drop-trailing-slash` | Redireciona `/servicos/` → `/servicos`, alinhando o routing com as URLs canónicas e `hreflang` declarados no site |
+
+> O comando de build **tem de correr antes** do deploy — `assets.directory` aponta para `./dist`, que só existe depois de `npm run build`.
+
+### Verificação após o deploy
+
+- [ ] `https://<dominio>/` responde 200 e o `canonical` aponta para o domínio final
+- [ ] `https://<dominio>/servicos` responde 200 (sem redirecionamento)
+- [ ] `https://<dominio>/en/servicos` responde 200 e o `hreflang` está correto
+- [ ] `https://<dominio>/sitemap.xml` devolve XML com 40 URLs
+- [ ] `https://<dominio>/robots.txt` devolve o `Sitemap:` com o domínio final
+- [ ] `https://<dominio>/pagina-inexistente` devolve o `404.html` (status 404)
+- [ ] `https://<dominio>/video.mp4` e `/img/*` respondem 200
+
+Se o domínio final diferir de `https://andresonzeus.pt`, atualizar **os três**:
+`astro.config.mjs` (`site`), `src/config/site.ts` (`url`) e `public/robots.txt` (`Sitemap:`).
+
+---
+
 ## Imagens
 
 As imagens otimizadas ficam em `public/img/`. Para reprocessar:

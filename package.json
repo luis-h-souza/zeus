@@ -10,7 +10,9 @@
     "build": "astro build",
     "preview": "astro preview",
     "astro": "astro",
-    "optimize:images": "node scripts/optimize-images.cjs"
+    "optimize:images": "node scripts/optimize-images.cjs",
+    "deploy": "npm run build && npx wrangler deploy",
+    "deploy:dry": "npm run build && npx wrangler deploy --dry-run"
   },
   "dependencies": {
     "@tailwindcss/vite": "^4.3.5",

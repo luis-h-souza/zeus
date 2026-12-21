@@ -1,0 +1,19 @@
+{
+  "$schema": "https://unpkg.com/wrangler/config-schema.json",
+  "name": "andreson-zeus",
+  "compatibility_date": "2026-12-21",
+
+  // Site 100% estático: o Worker não tem código, apenas serve a pasta
+  // gerada por `npm run build`.
+  "assets": {
+    "directory": "./dist",
+
+    // Serve /404.html (com noindex) em vez da página de erro genérica.
+    "not_found_handling": "404-page",
+
+    // Redireciona "/servicos/" -> "/servicos" em vez do contrário.
+    // Alinha o routing com as URLs canónicas e hreflang que o site
+    // declara (https://andresonzeus.pt/servicos, sem barra final).
+    "html_handling": "drop-trailing-slash"
+  }
+}
