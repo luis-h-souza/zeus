@@ -74,3 +74,14 @@ export function prettyPath(pathname: string): string {
   const base = basePath(pathname);
   return base === "/" ? "/" : base.replace(/\/+$/, "");
 }
+
+/**
+ * `true` apenas em deploys de produção.
+ *
+ * Nas pre-visualizações (Vercel `preview`, branches alternativos) o site
+ * inteiro é servido com `noindex`, para que o Google não indexe URLs
+ * duplicadas a canonicizar a produção.
+ */
+export function isProductionBuild(): boolean {
+  return __IS_PRODUCTION__;
+}

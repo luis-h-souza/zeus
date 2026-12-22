@@ -5,7 +5,7 @@ import WhatsAppFloat from "../components/WhatsAppFloat.astro";
 import JsonLd from "../components/JsonLd.astro";
 import { DEFAULT_LOCALE, localeMeta, type Locale } from "../i18n/config";
 import { ui } from "../i18n/ui";
-import { alternatesFor, canonicalFor, detectLocale, siteUrl } from "../lib/seo";
+import { alternatesFor, canonicalFor, detectLocale, isProductionBuild, siteUrl } from "../lib/seo";
 import { imageDimensions } from "../lib/images";
 import { localBusinessSchema, webPageSchema, websiteSchema } from "../lib/schema";
 
@@ -29,6 +29,10 @@ const {
   noindex = false,
   canonical: canonicalOverride,
 } = Astro.props;
+
+// Em pre-visualizações (deploys que não são de produção) o site inteiro
+// fica noindex, para não competir com a produção nos resultados.
+const isIndexable = isProductionBuild() && !noindex;
 
 const t = ui[locale];
 const htmlLang = localeMeta[locale].htmlLang;
@@ -54,16 +58,16 @@ const ogType = "website";
     <meta name="generator" content={Astro.generator} />
 
     {
-      noindex ? (
-        <meta name="robots" content="noindex, follow" />
-      ) : (
+      isIndexable ? (
         <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
+      ) : (
+        <meta name="robots" content="noindex, follow" />
       )
     }
 
     <link rel="canonical" href={canonical} />
     {
-      !noindex &&
+      isIndexable &&
         alternates.map((alt) => (
           <link rel="alternate" hreflang={alt.hreflang} href={alt.href} />
         ))

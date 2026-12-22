@@ -75,7 +75,7 @@ export const site: SiteConfig = {
   whatsapp: "+351 915 567 089",
   email: "andreson.5310@gmail.com",
   schedule: "Atendimento 24 horas",
-  url: "https://andresonzeus.pt",
+  url: __SITE_URL__,
   logo: "/logo-icon.png",
   lastModified: "2026-12-21",
   address: {

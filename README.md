@@ -64,9 +64,36 @@ O `openingHours` está definido como 24 horas/dia, alinhado com o "Atendimento 2
 ### Sitemap e robots
 
 - `dist/sitemap.xml` — 40 URLs (10 rotas × 4 idiomas), com alternates `hreflang` e `x-default`
-- `dist/robots.txt` — aponta para o sitemap
+- `dist/robots.txt` — gerado no build, com o `Sitemap:` a apontar para a mesma origem
 
-> Ao mudar o domínio, atualizar `site.url` em `src/config/site.ts` **e** `site` em `astro.config.mjs`, além do `Sitemap:` em `public/robots.txt`.
+### Domínio: a variável `SITE_URL`
+
+`canonical`, `hreflang`, `og:url`, o sitemap e o robots.txt derivam todos de
+**uma única fonte**: a variável de ambiente `SITE_URL`.
+
+| Onde | Valor |
+| --- | --- |
+| `astro.config.mjs` | `site: SITE_URL` e `define.__SITE_URL__` |
+| `src/config/site.ts` | `url: __SITE_URL__` |
+| `src/pages/robots.txt.ts` | `Sitemap:` montado a partir de `site.url` |
+
+Sem `SITE_URL` definida, usa-se `https://andresonzeus.pt` e o build imprime um aviso.
+
+**Na Vercel** (Project Settings → Environment Variables):
+
+| Momento | `SITE_URL` |
+| --- | --- |
+| Enquanto o domínio `.pt` não estiver registado | `https://andreson-zeus.vercel.app` |
+| Quando `andresonzeus.pt` estiver apontado para a Vercel | `https://andresonzeus.pt` |
+
+Sem isto, o site fica a canonicizar um domínio que não responde — o Google
+descarta páginas cuja canónica não resolve.
+
+### Pre-visualizações nunca são indexadas
+
+O `VERCEL_ENV` é detetado no build: em `preview` (deploys de branches
+alternativos) **todas** as páginas saem com `noindex, follow` e sem `hreflang`,
+para não competirem com a produção. Só os deploys de produção são indexáveis.
 
 ### Checklist de publicação
 
@@ -107,8 +134,8 @@ A configuração está em `wrangler.jsonc`:
 - [ ] `https://<dominio>/pagina-inexistente` devolve o `404.html` (status 404)
 - [ ] `https://<dominio>/video.mp4` e `/img/*` respondem 200
 
-Se o domínio final diferir de `https://andresonzeus.pt`, atualizar **os três**:
-`astro.config.mjs` (`site`), `src/config/site.ts` (`url`) e `public/robots.txt` (`Sitemap:`).
+Se o domínio final diferir de `https://andresonzeus.pt`, basta definir a variável
+de ambiente `SITE_URL` — não há nenhum URL escrito à mão no código.
 
 ---
 
